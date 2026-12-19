@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Classification extends Model
 {
@@ -11,11 +12,15 @@ class Classification extends Model
         'image',
         'category',
         'confidence',
-        'recommendation'
+        'recommendation',
     ];
 
-    public function user()
+    protected $casts = [
+        'confidence' => 'float',
+    ];
+
+    public function user(): BelongsTo
     {
-        return $this->belongsTo(User::class);
+        return $this->belongsTo(User::class, 'user_id');
     }
 }

@@ -1,73 +1,79 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Reset Password - {{ config('app.name', 'Karsa Nirmala') }}</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-</head>
-<body class="min-h-screen bg-gradient-to-br from-lime-50 via-white to-green-100 flex items-center justify-center p-6">
-    <main class="bg-white shadow-2xl rounded-[32px] p-8 w-full max-w-md">
-        <h1 class="text-3xl font-black mb-2">Choose a new password</h1>
-        <p class="text-slate-500 mb-6">Enter the email address for your account and your new password.</p>
+@extends('layouts.guest')
 
-        @if ($errors->getBag('resetPassword')->any())
-            <div class="mb-5 bg-red-100 border border-red-300 text-red-700 p-4 rounded-xl" role="alert">
-                @foreach ($errors->getBag('resetPassword')->all() as $error)
-                    <p>{{ $error }}</p>
-                @endforeach
+@section('title', 'Atur Ulang Kata Sandi - ' . config('app.name', 'Karsa Nirmala'))
+
+@section('content')
+    <main id="mainContent" class="flex min-h-screen flex-1 items-center justify-center p-6">
+        <section class="kn-feature-card w-full max-w-md">
+            <p class="type-mono-sm text-xs text-[#00E3FD]">Pemulihan Kata Sandi</p>
+            <h1 class="font-editorial mt-2 text-3xl font-semibold text-[#EEF5F1]">
+                Choose a new password
+            </h1>
+            <p class="mt-2 text-sm text-[#A5ADA9]">
+                Masukkan email akun Anda serta kata sandi baru yang ingin digunakan.
+            </p>
+
+            @if ($errors->getBag('resetPassword')->any())
+                <div class="kn-alert-error mt-5 text-sm" role="alert">
+                    @foreach ($errors->getBag('resetPassword')->all() as $error)
+                        <p>{{ $error }}</p>
+                    @endforeach
+                </div>
+            @endif
+
+            <form method="POST" action="{{ route('password.update') }}" class="mt-6 space-y-4">
+                @csrf
+                <input type="hidden" name="token" value="{{ $token }}">
+
+                <div>
+                    <label for="email" class="mb-1.5 block text-sm font-medium text-[#EEF5F1]">Alamat Email</label>
+                    <input
+                        id="email"
+                        type="email"
+                        name="email"
+                        value="{{ old('email', $email) }}"
+                        required
+                        autocomplete="email"
+                        class="kn-input"
+                    >
+                </div>
+
+                <div>
+                    <label for="password" class="mb-1.5 block text-sm font-medium text-[#EEF5F1]">Kata Sandi Baru</label>
+                    <input
+                        id="password"
+                        type="password"
+                        name="password"
+                        required
+                        minlength="6"
+                        autocomplete="new-password"
+                        class="kn-input"
+                    >
+                </div>
+
+                <div>
+                    <label for="password_confirmation" class="mb-1.5 block text-sm font-medium text-[#EEF5F1]">Konfirmasi Kata Sandi Baru</label>
+                    <input
+                        id="password_confirmation"
+                        type="password"
+                        name="password_confirmation"
+                        required
+                        minlength="6"
+                        autocomplete="new-password"
+                        class="kn-input"
+                    >
+                </div>
+
+                <button type="submit" class="btn-pill-neon mt-2 w-full">
+                    Simpan Kata Sandi Baru
+                </button>
+            </form>
+
+            <div class="mt-6 border-t border-[#424947] pt-4 text-center">
+                <a href="{{ route('login') }}" class="inline-flex min-h-[44px] items-center text-sm font-medium text-[#8CFC6F] hover:underline">
+                    Kembali ke halaman masuk
+                </a>
             </div>
-        @endif
-
-        <form method="POST" action="{{ route('password.update') }}" class="space-y-4">
-            @csrf
-            <input type="hidden" name="token" value="{{ $token }}">
-
-            <div>
-                <label for="email" class="block font-semibold mb-2">Email Address</label>
-                <input
-                    id="email"
-                    type="email"
-                    name="email"
-                    value="{{ old('email', $email) }}"
-                    required
-                    autocomplete="email"
-                    class="w-full border rounded-xl p-4"
-                >
-            </div>
-
-            <div>
-                <label for="password" class="block font-semibold mb-2">New Password</label>
-                <input
-                    id="password"
-                    type="password"
-                    name="password"
-                    required
-                    minlength="6"
-                    autocomplete="new-password"
-                    class="w-full border rounded-xl p-4"
-                >
-            </div>
-
-            <div>
-                <label for="password_confirmation" class="block font-semibold mb-2">Confirm New Password</label>
-                <input
-                    id="password_confirmation"
-                    type="password"
-                    name="password_confirmation"
-                    required
-                    minlength="6"
-                    autocomplete="new-password"
-                    class="w-full border rounded-xl p-4"
-                >
-            </div>
-
-            <button type="submit" class="w-full bg-lime-500 hover:bg-lime-600 text-white py-4 rounded-xl font-bold transition">
-                Reset Password
-            </button>
-        </form>
-
-        <a href="{{ route('login') }}" class="block text-center text-lime-700 font-semibold mt-5">Back to login</a>
+        </section>
     </main>
-</body>
-</html>
+@endsection

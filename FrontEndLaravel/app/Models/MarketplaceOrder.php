@@ -16,8 +16,14 @@ class MarketplaceOrder extends Model
         'quantity',
         'unit_price',
         'total_price',
-        'payment_proof',
         'status',
+        'payment_proof',
+    ];
+
+    protected $casts = [
+        'quantity' => 'integer',
+        'unit_price' => 'integer',
+        'total_price' => 'integer',
     ];
 
     public function product(): BelongsTo

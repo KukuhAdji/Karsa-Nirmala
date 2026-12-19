@@ -5,6 +5,8 @@ namespace App\Models;
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
@@ -19,12 +21,12 @@ class User extends Authenticatable
      * @var list<string>
      */
     protected $fillable = [
+        'bank_sampah_id',
         'name',
         'email',
         'password',
         'role',
         'avatar',
-        'bank_sampah_id',
     ];
 
     /**
@@ -50,23 +52,23 @@ class User extends Authenticatable
         ];
     }
 
-    public function bankSampah()
+    public function bankSampah(): BelongsTo
     {
-        return $this->belongsTo(BankSampah::class);
+        return $this->belongsTo(BankSampah::class, 'bank_sampah_id');
     }
 
-    public function classifications()
+    public function classifications(): HasMany
     {
-        return $this->hasMany(Classification::class);
+        return $this->hasMany(Classification::class, 'user_id');
     }
 
-    public function conversations()
+    public function marketplaceOrders(): HasMany
     {
-        return $this->hasMany(ChatbotConversation::class);
+        return $this->hasMany(MarketplaceOrder::class, 'user_id');
     }
 
-    public function activities()
+    public function conversations(): HasMany
     {
-        return $this->hasMany(ActivityLog::class);
+        return $this->hasMany(ChatbotConversation::class, 'user_id');
     }
 }

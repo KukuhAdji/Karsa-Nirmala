@@ -1,40 +1,39 @@
 @props([
     'title',
     'value',
-    'icon',
-    'color' => 'lime'
+    'icon' => null,
+    'color' => 'lime',
 ])
 
 @php
-    $accentClass = match ($color) {
-        'lime' => 'bg-lime-100 text-lime-700',
-        'green' => 'bg-green-100 text-green-700',
-        'emerald' => 'bg-emerald-100 text-emerald-700',
-        'sky' => 'bg-sky-100 text-sky-700',
-        default => 'bg-lime-100 text-lime-700',
+    $accentTone = match ($color) {
+        'cyan', 'sky' => 'border-[#00E3FD]/40 bg-[#006875]/20 text-[#00E3FD]',
+        'violet' => 'border-[#AC8AFF]/40 bg-[#8F60FA]/20 text-[#AC8AFF]',
+        default => 'border-[#8CFC6F]/40 bg-[#49B733]/15 text-[#8CFC6F]',
     };
 @endphp
 
-<div class="hover-lift group bg-white/85 rounded-[28px] border border-slate-200/80 p-5 shadow-[0_18px_45px_rgba(15,23,42,0.06)] animate-card-enter">
-
+<div class="kn-feature-card kn-reveal">
     <div class="flex items-start justify-between gap-4">
-
-        <div class="space-y-3">
-
-            <p class="text-slate-500 text-sm font-semibold tracking-wide uppercase">
+        <div class="space-y-2.5">
+            <p class="type-mono-sm text-xs text-[#A5ADA9]">
                 {{ $title }}
             </p>
-
-            <h3 class="text-4xl font-black leading-none text-slate-800">
+            <p class="font-editorial text-4xl font-semibold leading-none tracking-tight text-[#EEF5F1]">
                 {{ $value }}
-            </h3>
-
+            </p>
         </div>
 
-        <div class="w-16 h-16 rounded-2xl flex items-center justify-center {{ $accentClass }} text-2xl shadow-inner ring-1 ring-white/70">
-            {{ $icon }}
-        </div>
-
+        <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border {{ $accentTone }}" aria-hidden="true">
+            @if ($slot->isNotEmpty())
+                {{ $slot }}
+            @elseif ($icon)
+                {{ $icon }}
+            @else
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 2v20M2 12h20" />
+                </svg>
+            @endif
+        </span>
     </div>
-
 </div>

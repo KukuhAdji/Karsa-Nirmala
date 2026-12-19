@@ -2,90 +2,66 @@
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=5.0, user-scalable=yes">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="theme-color" content="#79d20a">
+    <meta name="theme-color" content="#09100E">
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
-    <title>{{ config('app.name', 'SmartWaste AI') }}</title>
+    <title>@yield('title', config('app.name', 'Karsa Nirmala'))</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@300;400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 
-    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-
-    <style>
-        body {
-            font-family: 'Nunito', sans-serif;
-        }
-
-        .sidebar-scroll::-webkit-scrollbar {
-            width: 6px;
-        }
-
-        .sidebar-scroll::-webkit-scrollbar-thumb {
-            background: #d1d5db;
-            border-radius: 10px;
-        }
-
-        @keyframes pageEnter {
-            from {
-                opacity: 0;
-                transform: translateY(20px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        .animate-page-enter {
-            animation: pageEnter 0.4s ease-out forwards;
-        }
-    </style>
-
     @stack('styles')
 </head>
+<body class="bg-[#09100E] text-[#EEF5F1] antialiased">
+    <a href="#mainContent" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-[#8CFC6F] focus:px-5 focus:py-3 focus:font-semibold focus:text-[#0C5F00]">
+        Lewati ke konten utama
+    </a>
 
-<body class="bg-[#eef5ee] text-slate-800 antialiased">
+    <x-neural-canvas />
 
-<div class="min-h-screen w-screen overflow-x-hidden">
-    <div class="flex flex-col lg:flex-row lg:gap-6 w-full lg:max-w-[1600px] lg:mx-auto px-0 py-0 lg:px-5 lg:py-5">
+    <div class="kn-content-layer min-h-screen w-full overflow-x-hidden">
+        <div class="mx-auto flex w-full max-w-[1440px] flex-col px-0 py-0 lg:px-6 lg:py-4">
 
-        <!-- Sidebar -->
-        <div
-            id="mobileSidebar"
-            class="fixed inset-y-0 left-0 z-50 w-full max-w-xs transform -translate-x-full transition-transform duration-300 ease-in-out overflow-y-auto"
-        >
-            <x-sidebar />
+            {{-- Slide-out Sidebar Sheet --}}
+            <div
+                id="mobileSidebar"
+                role="dialog"
+                aria-label="Menu navigasi Karsa Nirmala"
+                aria-hidden="true"
+                class="fixed inset-y-0 left-0 z-50 w-full max-w-xs -translate-x-full transform overflow-y-auto p-2 transition-transform duration-300 ease-out"
+            >
+                <x-sidebar />
+            </div>
+
+            {{-- Backdrop --}}
+            <div
+                id="sidebarBackdrop"
+                class="pointer-events-none fixed inset-0 z-40 bg-black/70 opacity-0 transition-opacity duration-300 ease-out"
+            ></div>
+
+            {{-- Main Content Shell --}}
+            <div class="flex flex-1 flex-col">
+                <x-navbar />
+
+                <main id="mainContent" class="animate-page-enter min-h-[calc(100vh-5.5rem)] px-4 pb-20 pt-4 sm:px-6 lg:px-8 lg:pt-6">
+                    @isset($slot)
+                        {{ $slot }}
+                    @endisset
+
+                    @yield('content')
+                </main>
+            </div>
+
         </div>
-
-        <!-- Backdrop -->
-        <div
-            id="sidebarBackdrop"
-            class="fixed inset-0 bg-slate-900/40 opacity-0 pointer-events-none transition-opacity duration-300 ease-in-out z-40"
-        ></div>
-
-        <!-- Main Content -->
-        <div class="flex-1 flex flex-col lg:overflow-hidden">
-
-            <x-navbar />
-
-            <main class="p-4 sm:p-6 lg:p-7 min-h-[calc(100vh-5rem)] animate-page-enter">
-                @isset($slot)
-                    {{ $slot }}
-                @endisset
-
-                @yield('content')
-            </main>
-
-        </div>
-
     </div>
-</div>
 
-@stack('scripts')
-
+    @stack('scripts')
 </body>
 </html>

@@ -11,7 +11,7 @@ return new class extends Migration
         Schema::table('users', function (Blueprint $table): void {
             $table->foreignId('bank_sampah_id')
                 ->nullable()
-                ->after('role')
+                ->after('id')
                 ->constrained('bank_sampahs')
                 ->nullOnDelete();
         });

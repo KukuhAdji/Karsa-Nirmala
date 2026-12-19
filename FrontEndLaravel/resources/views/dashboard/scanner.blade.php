@@ -1,190 +1,181 @@
 @extends('layouts.app')
 
+@section('title', 'Pemindai Sampah - Karsa Nirmala')
+
 @section('content')
+<div class="mx-auto max-w-5xl space-y-6 pb-12">
 
-<div class="mx-auto max-w-5xl space-y-6 px-4 pb-12 pt-5 sm:px-6">
-
-    @if(session('success'))
-        <div class="rounded-[24px] border border-lime-200 bg-lime-50 p-4 text-sm font-medium text-lime-800 shadow-sm">
+    @if (session('success'))
+        <div class="kn-alert-success text-sm font-medium" role="status">
             {{ session('success') }}
         </div>
     @endif
 
-    <div class="rounded-[28px] border border-slate-200/80 bg-white/80 p-4 shadow-[0_20px_55px_rgba(15,23,42,0.06)] backdrop-blur-xl sm:p-6">
-
-        <div class="space-y-5">
-
-            <div class="space-y-1.5">
-                <h1 class="text-[1.8rem] font-black tracking-tight text-slate-900 sm:text-[2.6rem]">
-                    Karsa Nirmala Waste Scanner
+    <section class="kn-feature-card space-y-6">
+        <div class="flex flex-col justify-between gap-4 border-b border-[#424947] pb-5 sm:flex-row sm:items-end">
+            <div>
+                <p class="type-mono-sm text-xs text-[#8CFC6F]">Computer Vision Klasifikasi</p>
+                <h1 class="type-headline-md mt-2">
+                    Pemindai Sampah Karsa Nirmala
                 </h1>
-                <p class="text-sm text-slate-500 sm:text-[0.98rem]">
-                    Use your webcam live to scan waste for fast identification.
+                <p class="type-body-md mt-2">
+                    Aktifkan kamera langsung atau unggah foto sampah untuk mengenali kategori dan langkah pengelolaannya.
                 </p>
             </div>
+            <a href="{{ route('scanner.history') }}" class="btn-ghost-neon shrink-0 !min-h-[44px] !px-4 !py-2 !text-xs">
+                Riwayat Scan
+            </a>
+        </div>
 
-            <div class="space-y-6">
+        {{-- Viewport Frame --}}
+        <div class="relative overflow-hidden rounded-2xl border border-[#424947] bg-[#0D1513]">
+            <video
+                id="cameraVideo"
+                width="960"
+                height="540"
+                class="hidden h-[280px] w-full object-cover sm:h-[380px]"
+                autoplay
+                muted
+                playsinline
+            ></video>
 
-                <div class="relative overflow-hidden rounded-[24px] border border-slate-200 bg-slate-900 shadow-[0_18px_38px_rgba(15,23,42,0.12)]">
-                    <video
-                        id="cameraVideo"
-                        class="hidden h-[280px] w-full object-cover sm:h-[360px]"
-                        autoplay
-                        muted
-                        playsinline>
-                    </video>
+            <img
+                id="preview"
+                width="960"
+                height="540"
+                class="hidden h-[280px] w-full object-contain bg-[#09100E] sm:h-[380px]"
+                alt="Pratinjau citra sampah yang dipindai"
+            >
 
-                    <img
-                        id="preview"
-                        class="hidden h-[280px] w-full object-cover sm:h-[360px]"
-                        alt="Captured preview">
-
-                    <div id="cameraFallback" class="flex h-[280px] w-full items-center justify-center text-base text-slate-300 sm:h-[360px]">
-                        Live camera preview will appear here.
-                    </div>
-                </div>
-
-                <canvas id="canvas" class="hidden"></canvas>
-
-                <div class="flex flex-col items-center justify-center gap-3 sm:flex-row">
-                    <button
-                        id="startCamera"
-                        type="button"
-                        class="w-full rounded-[18px] bg-gradient-to-r from-lime-500 to-emerald-500 px-6 py-3.5 text-sm font-bold text-white shadow-[0_14px_28px_rgba(34,197,94,0.25)] transition hover:scale-[1.01] sm:w-auto">
-                        Start Camera
-                    </button>
-
-                    <button
-                        id="captureBtn"
-                        type="button"
-                        class="hidden w-full rounded-[18px] bg-sky-500 px-6 py-3.5 text-sm font-bold text-white shadow-[0_14px_28px_rgba(14,165,233,0.25)] transition hover:scale-[1.01] sm:w-auto">
-                        Capture Frame
-                    </button>
-
-                    <button
-                        id="stopCamera"
-                        type="button"
-                        class="hidden w-full rounded-[18px] bg-slate-200 px-6 py-3.5 text-sm font-bold text-slate-700 transition hover:bg-slate-300 sm:w-auto">
-                        Stop Camera
-                    </button>
-
-                    <label class="flex w-full cursor-pointer items-center justify-center rounded-[18px] border border-slate-200 bg-slate-100 px-6 py-3.5 text-sm font-bold text-slate-700 shadow-sm transition hover:bg-slate-200 sm:w-auto">
-                        Upload Image
-                        <input
-                            type="file"
-                            accept="image/*"
-                            id="imageInput"
-                            hidden>
-                    </label>
-                </div>
-
-                <div class="rounded-[28px] border border-slate-200 bg-gradient-to-br from-lime-50 via-white to-emerald-50 p-5 sm:p-6">
-                    <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-                        <div class="w-full space-y-2">
-                            <p class="text-xs font-semibold uppercase tracking-[0.18em] text-slate-500">
-                                Result
-                            </p>
-                            <h2 id="resultCategory" class="text-3xl font-black tracking-tight text-lime-600 sm:text-4xl">
-                                Waiting for scan
-                            </h2>
-
-                            <div class="space-y-2">
-                                <div class="h-2.5 w-full overflow-hidden rounded-full bg-slate-200">
-                                    <div id="scanProgress" class="h-full w-0 rounded-full bg-gradient-to-r from-lime-500 to-emerald-500 transition-all duration-500"></div>
-                                </div>
-                                <p id="resultCategoryType" class="text-sm text-slate-500">
-                                    Pilih gambar untuk memulai.
-                                </p>
-                            </div>
-                        </div>
-
-                        <div class="flex flex-col items-end gap-2">
-                            <button
-                                id="saveScanBtn"
-                                type="button"
-                                class="hidden rounded-[18px] bg-gradient-to-r from-emerald-500 to-lime-500 px-5 py-3 text-sm font-bold text-white shadow-[0_14px_28px_rgba(34,197,94,0.25)] transition hover:scale-[1.01]">
-                                Simpan Scan
-                            </button>
-                            <p id="saveStatus" class="hidden text-xs font-semibold text-emerald-600"></p>
-                        </div>
-                    </div>
-
-                    <div class="mt-6 space-y-3">
-                        <label class="text-sm font-semibold text-slate-600">
-                            Confidence
-                        </label>
-
-                        <div class="h-3.5 overflow-hidden rounded-full bg-slate-200">
-                            <div id="confidenceBar" class="h-full rounded-full bg-gradient-to-r from-lime-500 to-emerald-500" style="width: 0%"></div>
-                        </div>
-
-                        <p id="confidenceValue" class="text-base font-bold text-slate-700">
-                            0%
-                        </p>
-                    </div>
-
-                    <div id="nearbyBanksSection" class="mt-6 hidden rounded-[22px] border border-emerald-100 bg-emerald-50/80 p-4">
-                        <div class="flex items-start justify-between gap-3">
-                            <div>
-                                <h4 class="text-lg font-black text-slate-800">
-                                    Bank Sampah Terdekat
-                                </h4>
-                                <p id="nearbyBanksStatus" class="mt-1 text-xs text-slate-500">
-                                    Mencari lokasi bank sampah...
-                                </p>
-                            </div>
-                            <button
-                                id="nearbyBanksRetry"
-                                type="button"
-                                class="hidden rounded-[12px] bg-white px-3 py-2 text-xs font-bold text-emerald-700 shadow-sm ring-1 ring-emerald-100 transition hover:bg-emerald-100">
-                                Coba lagi
-                            </button>
-                        </div>
-
-                        <div id="nearbyBanksList" class="mt-3 space-y-2"></div>
-                    </div>
-
-                    <div id="youtubeSection" class="mt-6 hidden rounded-[22px] border border-red-100 bg-red-50 p-4">
-                        <h4 class="text-lg font-black text-slate-800">
-                            Tutorial Pengolahan Sampah
-                        </h4>
-
-                        <p id="youtubeTitle" class="mt-2 text-sm text-slate-700"></p>
-
-                        <a
-                            id="youtubeLink"
-                            href="#"
-                            target="_blank"
-                            class="mt-4 inline-flex items-center justify-center rounded-[14px] bg-red-600 px-4 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-red-700">
-                            🎥 Tonton Tutorial di YouTube
-                        </a>
-                    </div>
-
-                    <div class="mt-6 rounded-[22px] border border-lime-200 bg-lime-50/80 p-4">
-                        <h4 class="text-lg font-black text-slate-800">
-                            Waste Education
-                        </h4>
-
-                        <div id="recommendations" class="mt-3 space-y-2 text-sm leading-relaxed text-slate-700">
-                            <p>• Start a scan or upload an image first.</p>
-                        </div>
-                    </div>
-
-                    <button
-                        id="askAssistantBtn"
-                        class="mt-6 w-full rounded-[18px] bg-gradient-to-r from-lime-500 to-emerald-500 px-5 py-4 text-base font-bold text-white shadow-[0_18px_32px_rgba(34,197,94,0.28)] transition hover:scale-[1.01]">
-                        Ask AI Assistant
-                    </button>
-                </div>
-
-                <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-                    <p id="cameraHint" class="text-sm text-slate-500">
-                        Allow camera access to scan waste in real time.
-                    </p>
-                </div>
+            <div id="cameraFallback" class="flex h-[280px] w-full flex-col items-center justify-center gap-3 px-6 text-center sm:h-[380px]">
+                <span class="flex h-14 w-14 items-center justify-center rounded-2xl border border-[#8CFC6F]/40 bg-[#131B19] text-[#8CFC6F]" aria-hidden="true">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3Z" />
+                        <circle cx="12" cy="13" r="3" />
+                    </svg>
+                </span>
+                <p class="font-editorial text-xl text-[#EEF5F1]">Pratinjau kamera atau foto akan tampil di sini</p>
+                <p class="max-w-md text-sm text-[#A5ADA9]">Pilih tombol Aktifkan Kamera untuk memindai langsung, atau Unggah Foto dari penyimpanan perangkat Anda.</p>
             </div>
         </div>
-    </div>
+
+        <canvas id="canvas" class="hidden"></canvas>
+
+        {{-- Action Controls --}}
+        <div class="flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+            <button id="startCamera" type="button" class="btn-pill-neon">
+                Aktifkan Kamera
+            </button>
+
+            <button id="captureBtn" type="button" class="btn-outline-neon hidden !border-[#00E3FD] !text-[#00E3FD]">
+                Ambil Gambar
+            </button>
+
+            <button id="stopCamera" type="button" class="btn-ghost-neon hidden">
+                Hentikan Kamera
+            </button>
+
+            <label for="imageInput" class="btn-outline-neon cursor-pointer">
+                <span>Unggah Foto Sampah</span>
+                <input type="file" accept="image/*" id="imageInput" class="sr-only">
+            </label>
+        </div>
+
+        <p id="cameraHint" class="text-center text-xs text-[#A5ADA9]" role="status">
+            Izinkan akses kamera peramban bila ingin memindai objek secara langsung.
+        </p>
+
+        {{-- Classification Output Panel --}}
+        <div class="kn-panel p-5 sm:p-7">
+            <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+                <div class="w-full space-y-2.5">
+                    <p class="type-mono-sm text-xs text-[#00E3FD]">Hasil Identifikasi</p>
+                    <h2 id="resultCategory" class="font-editorial text-3xl font-semibold tracking-tight text-[#EEF5F1] sm:text-4xl">
+                        Menunggu pemindaian
+                    </h2>
+
+                    <div class="space-y-2 pt-1">
+                        <div class="h-2.5 w-full overflow-hidden rounded-full bg-[#18211F]">
+                            <div id="scanProgress" class="h-full w-0 rounded-full bg-gradient-to-r from-[#39FF14] to-[#00E3FD] transition-all duration-500"></div>
+                        </div>
+                        <p id="resultCategoryType" class="text-sm text-[#A5ADA9]" role="status">
+                            Pilih atau ambil foto sampah untuk memulai analisis.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="flex shrink-0 flex-col items-stretch gap-2 sm:items-end">
+                    <button id="saveScanBtn" type="button" class="btn-pill-neon hidden !min-h-[46px] !px-5 !py-2.5 !text-sm">
+                        Simpan Scan
+                    </button>
+                    <p id="saveStatus" class="hidden text-xs font-medium text-[#8CFC6F]" role="status"></p>
+                </div>
+            </div>
+
+            {{-- Confidence Meter --}}
+            <div class="mt-6 space-y-2 border-t border-[#424947] pt-5">
+                <div class="flex items-center justify-between">
+                    <span class="type-mono-sm text-xs text-[#A5ADA9]">Tingkat Keyakinan Prediksi</span>
+                    <span id="confidenceValue" class="font-mono-telemetry text-base font-medium text-[#8CFC6F]">0%</span>
+                </div>
+                <div class="h-3 overflow-hidden rounded-full bg-[#18211F]">
+                    <div id="confidenceBar" class="h-full rounded-full bg-gradient-to-r from-[#8CFC6F] to-[#00E3FD] transition-all duration-300" style="width: 0%"></div>
+                </div>
+            </div>
+
+            {{-- Nearby Waste Banks --}}
+            <div id="nearbyBanksSection" class="kn-panel-low mt-6 hidden p-4 sm:p-5">
+                <div class="flex flex-wrap items-start justify-between gap-3">
+                    <div>
+                        <h3 class="font-editorial text-xl font-semibold text-[#EEF5F1]">
+                            Bank Sampah Terdekat
+                        </h3>
+                        <p id="nearbyBanksStatus" class="mt-1 text-xs text-[#A5ADA9]">
+                            Mencari lokasi bank sampah...
+                        </p>
+                    </div>
+                    <button id="nearbyBanksRetry" type="button" class="btn-ghost-neon hidden !min-h-[40px] !px-3.5 !py-1.5 !text-xs">
+                        Coba lagi
+                    </button>
+                </div>
+
+                <div id="nearbyBanksList" class="mt-4 space-y-2.5"></div>
+            </div>
+
+            {{-- YouTube Tutorial --}}
+            <div id="youtubeSection" class="kn-panel-low mt-6 hidden p-4 sm:p-5">
+                <p class="type-mono-sm text-xs text-[#00E3FD]">Rujukan Video</p>
+                <h3 class="font-editorial mt-1 text-xl font-semibold text-[#EEF5F1]">
+                    Tutorial Pengolahan Sampah
+                </h3>
+                <p id="youtubeTitle" class="mt-1.5 text-sm text-[#A5ADA9]"></p>
+                <a
+                    id="youtubeLink"
+                    href="#"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn-outline-neon mt-4 !min-h-[44px] !px-4 !py-2 !text-sm"
+                >
+                    Tonton Tutorial di YouTube
+                </a>
+            </div>
+
+            {{-- Waste Management Recommendations --}}
+            <div class="kn-panel-low mt-6 p-4 sm:p-5">
+                <p class="type-mono-sm text-xs text-[#8CFC6F]">Panduan Pengelolaan</p>
+                <h3 class="font-editorial mt-1 text-xl font-semibold text-[#EEF5F1]">
+                    Rekomendasi Pemilahan &amp; Daur Ulang
+                </h3>
+                <div id="recommendations" class="mt-3 space-y-2 text-sm leading-relaxed text-[#EEF5F1]">
+                    <p class="text-[#A5ADA9]">Mulai pemindaian kamera atau unggah foto terlebih dahulu untuk menampilkan rekomendasi pengelolaan.</p>
+                </div>
+            </div>
+
+            <button id="askAssistantBtn" type="button" class="btn-outline-neon mt-6 w-full">
+                Tanyakan Pengolahan Lanjutan ke Asisten Nirmala
+            </button>
+        </div>
+    </section>
 </div>
 
 <script>
@@ -213,8 +204,6 @@ const nearbyBanksSection = document.getElementById('nearbyBanksSection');
 const nearbyBanksStatus = document.getElementById('nearbyBanksStatus');
 const nearbyBanksList = document.getElementById('nearbyBanksList');
 const nearbyBanksRetry = document.getElementById('nearbyBanksRetry');
-// Keep this request on the same origin as the scanner page. This avoids
-// stale APP_URL values or an absolute URL pointing at the local environment.
 const BANKS_ENDPOINT = '/api/bank-sampah';
 
 let cameraStream = null;
@@ -223,7 +212,7 @@ let currentUserLocation = null;
 let currentCategoryKey = null;
 let currentPredictedClass = null;
 let currentRecommendations = [
-    'Start a scan or upload an image first.'
+    'Mulai pemindaian kamera atau unggah foto terlebih dahulu untuk menampilkan rekomendasi pengelolaan.'
 ];
 let currentYoutube = {
     title: 'Tutorial Pengelolaan Sampah',
@@ -275,7 +264,7 @@ function showPreview(imageSrc) {
     preview.classList.remove('hidden');
     cameraVideo.classList.add('hidden');
     cameraFallback.classList.add('hidden');
-    cameraHint.textContent = 'Image ready for classification.';
+    cameraHint.textContent = 'Gambar siap dianalisis oleh model klasifikasi.';
     saveScanBtn.classList.remove('hidden');
 }
 
@@ -294,7 +283,6 @@ function formatDistance(distanceKm) {
     if (distanceKm < 1) {
         return `${Math.round(distanceKm * 1000)} m`;
     }
-
     return `${distanceKm.toFixed(1)} km`;
 }
 
@@ -342,7 +330,7 @@ function renderNearbyBanks(banks, userLatitude, userLongitude) {
         return;
     }
 
-    nearbyBanksStatus.textContent = 'Diurutkan berdasarkan jarak dari lokasi kamu.';
+    nearbyBanksStatus.textContent = 'Diurutkan berdasarkan jarak terdekat dari lokasi Anda.';
     nearbyBanksList.innerHTML = nearestBanks.map((bank, index) => {
         const name = escapeHtml(bank.name || 'Bank Sampah');
         const address = escapeHtml(bank.address || 'Alamat belum tersedia');
@@ -350,13 +338,13 @@ function renderNearbyBanks(banks, userLatitude, userLongitude) {
         const mapsUrl = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(`${bank.latitude},${bank.longitude}`)}`;
 
         return `
-            <div class="rounded-[16px] bg-white p-3 shadow-sm ring-1 ring-emerald-100">
+            <div class="rounded-xl border border-[#424947] bg-[#131B19] p-3.5">
                 <div class="flex items-start justify-between gap-3">
                     <div class="min-w-0">
-                        <p class="font-bold text-slate-800">${index + 1}. ${name}</p>
-                        <p class="mt-1 text-xs leading-relaxed text-slate-500">${address}</p>
+                        <p class="font-semibold text-[#EEF5F1]">${index + 1}. ${name}</p>
+                        <p class="mt-1 text-xs leading-relaxed text-[#A5ADA9]">${address}</p>
                     </div>
-                    <span class="shrink-0 rounded-full bg-emerald-100 px-2 py-1 text-xs font-bold text-emerald-700">
+                    <span class="kn-badge kn-badge--primary shrink-0">
                         ${distance}
                     </span>
                 </div>
@@ -364,8 +352,8 @@ function renderNearbyBanks(banks, userLatitude, userLongitude) {
                     href="${mapsUrl}"
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="mt-2 inline-flex text-xs font-bold text-emerald-700 hover:text-emerald-900">
-                    Buka rute di Google Maps →
+                    class="mt-2.5 inline-flex min-h-[36px] items-center text-xs font-semibold text-[#00E3FD] hover:underline">
+                    Buka rute di Google Maps
                 </a>
             </div>
         `;
@@ -379,7 +367,7 @@ async function loadNearbyBanks() {
     nearbyBanksList.innerHTML = '';
 
     if (!navigator.geolocation) {
-        nearbyBanksStatus.textContent = 'Browser ini tidak mendukung akses lokasi.';
+        nearbyBanksStatus.textContent = 'Peramban ini tidak mendukung akses lokasi.';
         nearbyBanksRetry.classList.remove('hidden');
         return;
     }
@@ -408,7 +396,7 @@ async function loadNearbyBanks() {
         }
     }, error => {
         const messages = {
-            1: 'Izin lokasi ditolak. Aktifkan lokasi untuk melihat bank sampah terdekat.',
+            1: 'Izin lokasi ditolak. Aktifkan izin lokasi untuk melihat bank sampah terdekat.',
             2: 'Lokasi tidak dapat ditemukan. Pastikan GPS atau jaringan aktif.',
             3: 'Permintaan lokasi habis waktu. Silakan coba lagi.'
         };
@@ -428,19 +416,18 @@ function updateYoutubeTutorial(category) {
 
     if (currentYoutube && currentYoutube.title && currentYoutube.url && currentYoutube.url !== '#') {
         youtubeTitle.textContent = currentYoutube.title;
+        youtubeLink.textContent = 'Tonton Tutorial di YouTube';
         youtubeLink.href = currentYoutube.url;
         youtubeLink.onclick = null;
         youtubeSection.classList.remove('hidden');
         return;
     }
 
-    youtubeTitle.textContent = 'Tutorial sedang dimuat...';
-    youtubeLink.textContent = '🎥 Tonton Tutorial di YouTube';
-    youtubeLink.href = '#';
-    youtubeLink.onclick = (e) => {
-        e.preventDefault();
-        alert("Maaf, tutorial untuk sampah jenis ini sedang dicari. Silakan coba lagi atau search manual di YouTube dengan kata kunci: 'daur ulang " + category + "'");
-    };
+    const searchQuery = encodeURIComponent(`cara daur ulang sampah ${category || 'rumah tangga'}`);
+    youtubeTitle.textContent = `Telusuri panduan video pengolahan sampah ${categoryNames[category] || 'terkait'} di YouTube.`;
+    youtubeLink.textContent = 'Cari Tutorial di YouTube';
+    youtubeLink.href = `https://www.youtube.com/results?search_query=${searchQuery}`;
+    youtubeLink.onclick = null;
     youtubeSection.classList.remove('hidden');
 }
 
@@ -472,15 +459,14 @@ function updateResult(label, categoryKey, confidence, recommendationsText) {
 }
 
 function setStatus(message, isError = false) {
-    const statusText = isError ? message : message;
-    resultCategoryType.textContent = statusText;
+    resultCategoryType.textContent = message;
     scanProgress.style.width = isError ? '40%' : '60%';
     if (isError) {
-        scanProgress.classList.remove('from-lime-500', 'to-emerald-500');
-        scanProgress.classList.add('from-red-500', 'to-rose-500');
+        scanProgress.classList.remove('from-[#39FF14]', 'to-[#00E3FD]');
+        scanProgress.classList.add('from-[#FF7351]', 'to-[#B92902]');
     } else {
-        scanProgress.classList.remove('from-red-500', 'to-rose-500');
-        scanProgress.classList.add('from-lime-500', 'to-emerald-500');
+        scanProgress.classList.remove('from-[#FF7351]', 'to-[#B92902]');
+        scanProgress.classList.add('from-[#39FF14]', 'to-[#00E3FD]');
     }
 }
 
@@ -497,9 +483,9 @@ async function startCamera() {
         captureBtn.classList.remove('hidden');
         stopCameraBtn.classList.remove('hidden');
         preview.classList.add('hidden');
-        cameraHint.textContent = 'Point your camera at waste and tap Capture Frame.';
+        cameraHint.textContent = 'Arahkan kamera ke objek sampah lalu tekan Ambil Gambar.';
     } catch (error) {
-        cameraHint.textContent = 'Camera access blocked or unavailable. Please upload an image instead.';
+        cameraHint.textContent = 'Akses kamera diblokir atau tidak tersedia. Silakan gunakan tombol Unggah Foto Sampah.';
         console.error(error);
     }
 }
@@ -523,7 +509,7 @@ function stopCamera(showFallback = true) {
 
 async function saveScan() {
     if (!currentImageFile) {
-        setStatus('Pilih gambar atau ambil foto dulu sebelum menyimpan.', true);
+        setStatus('Pilih gambar atau ambil foto terlebih dahulu sebelum menyimpan.', true);
         return;
     }
 
@@ -538,7 +524,7 @@ async function saveScan() {
     } else if (Array.isArray(currentRecommendations)) {
         recommendationText = currentRecommendations.join('\n');
     } else {
-        recommendationText = 'Rekomendasi pengelolahan sampah sesuai kategori.';
+        recommendationText = 'Rekomendasi pengelolaan sampah sesuai kategori.';
     }
 
     const formData = new FormData();
@@ -549,9 +535,9 @@ async function saveScan() {
 
     saveScanBtn.disabled = true;
     saveScanBtn.textContent = 'Menyimpan...';
-    saveStatus.textContent = 'Sedang menyimpan scan...';
-    saveStatus.classList.remove('hidden', 'text-red-600');
-    saveStatus.classList.add('text-emerald-600');
+    saveStatus.textContent = 'Sedang menyimpan hasil scan...';
+    saveStatus.classList.remove('hidden', 'text-[#FF7351]');
+    saveStatus.classList.add('text-[#8CFC6F]');
 
     try {
         const csrfToken = document.querySelector('meta[name="csrf-token"]')?.content;
@@ -581,11 +567,11 @@ async function saveScan() {
             throw new Error(validationMessage || result.message || 'Terjadi kesalahan saat menyimpan scan.');
         }
 
-        saveStatus.textContent = 'Penyimpanan selesai ✓';
-        saveStatus.classList.remove('hidden', 'text-red-600');
-        saveStatus.classList.add('text-emerald-600');
+        saveStatus.textContent = 'Hasil scan tersimpan.';
+        saveStatus.classList.remove('hidden', 'text-[#FF7351]');
+        saveStatus.classList.add('text-[#8CFC6F]');
         saveScanBtn.textContent = 'Tersimpan';
-        resultCategoryType.textContent = 'Scan berhasil disimpan ke database.';
+        resultCategoryType.textContent = 'Hasil scan berhasil disimpan ke Riwayat Scan Anda.';
         scanProgress.style.width = '100%';
         currentImageFile = null;
         saveScanBtn.disabled = false;
@@ -595,9 +581,9 @@ async function saveScan() {
             saveScanBtn.textContent = 'Simpan Scan';
         }, 1800);
     } catch (error) {
-        saveStatus.textContent = 'Gagal menyimpan scan';
-        saveStatus.classList.remove('hidden', 'text-emerald-600');
-        saveStatus.classList.add('text-red-600');
+        saveStatus.textContent = 'Gagal menyimpan hasil scan.';
+        saveStatus.classList.remove('hidden', 'text-[#8CFC6F]');
+        saveStatus.classList.add('text-[#FF7351]');
         setStatus(error.message, true);
         saveScanBtn.textContent = 'Simpan Scan';
         saveScanBtn.disabled = false;
@@ -607,15 +593,15 @@ async function saveScan() {
 
 async function classifyImage(file) {
     if (!file) {
-        setStatus('File tidak ditemukan.', true);
+        setStatus('Berkas gambar tidak ditemukan.', true);
         return;
     }
 
-    scanProgress.classList.remove('from-red-500', 'to-rose-500');
-    scanProgress.classList.add('from-lime-500', 'to-emerald-500');
+    scanProgress.classList.remove('from-[#FF7351]', 'to-[#B92902]');
+    scanProgress.classList.add('from-[#39FF14]', 'to-[#00E3FD]');
     scanProgress.style.width = '30%';
-    resultCategory.textContent = 'Waiting for scan';
-    resultCategoryType.textContent = 'Sedang menganalisis gambar...';
+    resultCategory.textContent = 'Menganalisis citra...';
+    resultCategoryType.textContent = 'Sedang mengirim gambar ke layanan klasifikasi...';
 
     const formData = new FormData();
     formData.append('file', file);
@@ -629,7 +615,7 @@ async function classifyImage(file) {
         const data = await response.json();
 
         if (!response.ok || !data.predicted_class) {
-            throw new Error(data.detail || data.error || 'Prediksi gagal.');
+            throw new Error(data.detail || data.error || 'Prediksi gagal dijalankan.');
         }
 
         scanProgress.style.width = '75%';
@@ -645,27 +631,25 @@ async function classifyImage(file) {
         }
 
         updateResult(classLabel, categoryKey, confidencePercent, recommendationsText);
-        resultCategoryType.textContent = `Prediksi selesai: ${categoryLabel}`;
+        resultCategoryType.textContent = `Prediksi selesai: kategori ${categoryLabel}`;
         currentImageFile = file;
         loadNearbyBanks();
     } catch (error) {
         scanProgress.style.width = '100%';
-        resultCategory.textContent = 'Scan failed';
-        resultCategoryType.textContent = error.message || 'Terjadi kesalahan saat memprediksi gambar.';
-        scanProgress.classList.remove('from-lime-500', 'to-emerald-500');
-        scanProgress.classList.add('from-red-500', 'to-rose-500');
+        resultCategory.textContent = 'Pemindaian belum berhasil';
+        resultCategoryType.textContent = error.message || 'Pastikan layanan FastAPI aktif lalu coba kembali.';
+        scanProgress.classList.remove('from-[#39FF14]', 'to-[#00E3FD]');
+        scanProgress.classList.add('from-[#FF7351]', 'to-[#B92902]');
         console.error(error);
     }
 }
 
 startCameraBtn?.addEventListener('click', startCamera);
-stopCameraBtn?.addEventListener('click', stopCamera);
+stopCameraBtn?.addEventListener('click', () => stopCamera(true));
 nearbyBanksRetry?.addEventListener('click', loadNearbyBanks);
 
 captureBtn?.addEventListener('click', () => {
-    if (!cameraStream) {
-        return;
-    }
+    if (!cameraStream) return;
 
     const width = cameraVideo.videoWidth || 640;
     const height = cameraVideo.videoHeight || 480;
@@ -678,7 +662,7 @@ captureBtn?.addEventListener('click', () => {
 
     canvas.toBlob(async blob => {
         if (!blob) {
-            setStatus('Tidak dapat menangkap gambar.', true);
+            setStatus('Tidak dapat menangkap gambar dari kamera.', true);
             return;
         }
 
@@ -711,5 +695,4 @@ askAssistantBtn?.addEventListener('click', () => {
 
 saveScanBtn?.addEventListener('click', saveScan);
 </script>
-
 @endsection

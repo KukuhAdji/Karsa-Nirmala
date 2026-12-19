@@ -1,104 +1,90 @@
-<header class="sticky top-0 z-40 mb-3 sm:mb-4">
+@php
+    $currentUser = Auth::user();
+    $userName = $currentUser?->name ?? 'Pengguna';
+    $isBankAdmin = $currentUser?->role === 'admin_bank_sampah';
+    $profileHref = $isBankAdmin ? route('admin.bank-sampah.dashboard') : route('profile');
+    $roleLabel = $isBankAdmin ? 'Admin Bank Sampah' : 'Anggota';
+    $initials = collect(preg_split('/\s+/', trim($userName)))
+        ->filter()
+        ->take(2)
+        ->map(fn ($part) => mb_strtoupper(mb_substr($part, 0, 1)))
+        ->implode('') ?: 'KN';
+    $avatarStoragePath = $currentUser?->avatar ? storage_path('app/public/' . $currentUser->avatar) : null;
+    $hasStoredAvatar = $avatarStoragePath && file_exists($avatarStoragePath);
+@endphp
 
-    <div class="h-16 sm:h-20 px-3 sm:px-6 flex items-center justify-between rounded-2xl sm:rounded-[28px] border border-slate-200/80 bg-white/85 backdrop-blur-xl shadow-[0_12px_30px_rgba(15,23,42,0.05)]">
+<header class="kn-sticky-track sticky top-0 z-30 lg:rounded-full lg:border lg:border-[#8CFC6F]/20">
+    <div class="flex h-16 items-center justify-between gap-3 px-4 sm:h-20 sm:px-6">
 
-        <!-- LEFT SIDE -->
-        <div class="flex items-center gap-2 sm:gap-4 min-w-0 flex-1">
-
-            <!-- Sidebar Toggle -->
+        {{-- Left: Menu Toggle + Brand --}}
+        <div class="flex min-w-0 flex-1 items-center gap-3 sm:gap-4">
             <button
                 id="sidebarToggle"
-                class="p-2.5 sm:p-3 rounded-2xl bg-slate-100 text-slate-600 hover:bg-slate-200 transition shadow-sm shrink-0">
-
-                <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    class="w-4 h-4 sm:w-5 sm:h-5"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    stroke="currentColor">
-
-                    <path
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                        stroke-width="2"
-                        d="M4 6h16M4 12h16M4 18h16"
-                    />
-
+                type="button"
+                aria-label="Buka atau tutup menu navigasi"
+                aria-expanded="false"
+                aria-controls="mobileSidebar"
+                class="inline-flex h-11 min-w-[44px] items-center justify-center gap-2 rounded-full border border-[#6F7774] bg-[#0D1513] px-3.5 text-[#EEF5F1] transition hover:border-[#8CFC6F] hover:bg-[#18211F]"
+            >
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 6h16M4 12h16M4 18h16" />
                 </svg>
-
+                <span class="hidden text-xs font-medium tracking-wide text-[#A5ADA9] sm:inline">Menu</span>
             </button>
 
-
-            <!-- LOGO + BRAND -->
-            <div class="flex items-center gap-2 sm:gap-3 min-w-0">
-
-                <!-- Logo -->
-                <div class="h-14 w-14 sm:h-20 sm:w-24 flex items-center justify-center shrink-0">
-
-                    <img
-                        src="{{ asset('images/karsa-nirmala-logo.png') }}"
-                        alt="Karsa Nirmala logo"
-                        class="h-14 w-14 sm:h-20 sm:w-24 object-contain drop-shadow-sm"
-                    >
-
-                </div>
-
-
-                <!-- Brand -->
-                <div class="leading-none min-w-0">
-
-                    <h1 class="font-black text-sm sm:text-base md:text-lg lg:text-[1.6rem] tracking-tight text-slate-800 truncate">
+            <a href="{{ $isBankAdmin ? route('admin.bank-sampah.dashboard') : route('dashboard') }}"
+               class="flex min-w-0 items-center gap-3 rounded-xl py-1 pr-2">
+                <img
+                    src="{{ asset('images/karsa-nirmala-logo.png') }}"
+                    alt="Logo Karsa Nirmala"
+                    width="48"
+                    height="48"
+                    class="h-11 w-11 shrink-0 object-contain sm:h-12 sm:w-12"
+                >
+                <div class="min-w-0 leading-tight">
+                    <span class="font-editorial block truncate text-lg font-semibold tracking-tight text-[#EEF5F1] sm:text-2xl">
                         Karsa Nirmala
-                    </h1>
-
-                    <p class="hidden sm:block mt-1 text-xs text-slate-500 truncate">
-                        Sistem Cerdas Pengelolaan Sampah
-                    </p>
-
+                    </span>
+                    <span class="type-mono-sm hidden truncate text-[11px] text-[#A5ADA9] md:block">
+                        Pengelolaan Sampah &middot; Ekonomi Sirkular
+                    </span>
                 </div>
-
-            </div>
-
+            </a>
         </div>
 
+        {{-- Right: Account Chip --}}
+        <div class="flex shrink-0 items-center gap-2.5">
+            <a
+                href="{{ $profileHref }}"
+                aria-label="Buka pengaturan akun {{ $userName }}"
+                class="inline-flex min-h-[44px] items-center gap-3 rounded-full border border-[#6F7774] bg-[#0D1513] px-2.5 py-1.5 transition hover:border-[#8CFC6F] hover:bg-[#18211F] sm:pr-4"
+            >
+                @if ($hasStoredAvatar)
+                    <img
+                        src="{{ asset('storage/' . $currentUser->avatar) }}"
+                        alt="Foto profil {{ $userName }}"
+                        width="36"
+                        height="36"
+                        class="h-9 w-9 rounded-full border border-[#8CFC6F]/40 object-cover"
+                    >
+                @else
+                    <span
+                        aria-hidden="true"
+                        class="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#8CFC6F]/45 bg-[#18211F] font-mono-telemetry text-xs font-medium text-[#8CFC6F]"
+                    >
+                        {{ $initials }}
+                    </span>
+                @endif
 
-        <!-- RIGHT SIDE -->
-        <div class="flex items-center gap-2 sm:gap-4 shrink-0">
-
-            <!-- User Profile -->
-            <a href="{{ route('profile') }}"
-                class="hidden sm:flex items-center gap-2 sm:gap-3 rounded-full border border-slate-200 bg-slate-50/80 px-2 sm:px-3 py-2 shadow-sm transition hover:border-lime-300 hover:bg-lime-50"
-                aria-label="Buka profil">
-
-                <img
-                    src="https://ui-avatars.com/api/?name={{ urlencode(Auth::user()->name ?? 'User') }}&background=E2F8D5&color=14532D"
-                    alt="User Avatar"
-                    class="w-8 h-8 sm:w-11 sm:h-11 rounded-full border-2 border-white shadow-sm"
-                >
-
-                <div class="hidden md:block">
-
-                    <p class="font-bold text-slate-800 leading-tight text-sm">
-                        {{ Auth::user()->name ?? 'Guest' }}
-                    </p>
-
-                    <p class="text-xs text-slate-500">
-                        Member
-                    </p>
-
-                </div>
-
+                <span class="hidden text-left leading-tight md:block">
+                    <span class="block max-w-[160px] truncate text-sm font-medium text-[#EEF5F1]">
+                        {{ $userName }}
+                    </span>
+                    <span class="block text-xs text-[#A5ADA9]">
+                        {{ $roleLabel }}
+                    </span>
+                </span>
             </a>
-
-            <!-- Mobile User Avatar Only -->
-            <a href="{{ route('profile') }}" class="sm:hidden" aria-label="Buka profil">
-                <img
-                    src="https://ui-avatars.com/api/?name={{ urlencode(Auth::user()->name ?? 'User') }}&background=E2F8D5&color=14532D"
-                    alt="User Avatar"
-                    class="w-8 h-8 rounded-full border-2 border-white shadow-sm"
-                >
-            </a>
-
         </div>
 
     </div>

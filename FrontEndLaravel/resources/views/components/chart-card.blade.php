@@ -1,24 +1,28 @@
 @props([
     'title',
-    'showAction' => true,
+    'subtitle' => null,
+    'showAction' => false,
+    'actionHref' => null,
+    'actionLabel' => 'Lihat Riwayat',
 ])
 
-<div class="hover-lift bg-white/85 rounded-[30px] border border-slate-200/80 p-5 shadow-[0_18px_45px_rgba(15,23,42,0.05)] animate-chart-appear">
+<section class="kn-panel kn-reveal p-6 sm:p-7">
+    <div class="mb-5 flex flex-wrap items-start justify-between gap-3">
+        <div>
+            <h2 class="font-editorial text-2xl font-semibold tracking-tight text-[#EEF5F1]">
+                {{ $title }}
+            </h2>
+            @if ($subtitle)
+                <p class="mt-1 text-sm text-[#A5ADA9]">{{ $subtitle }}</p>
+            @endif
+        </div>
 
-    <div class="flex justify-between items-center mb-5">
-
-        <h3 class="text-2xl font-black text-slate-800">
-            {{ $title }}
-        </h3>
-
-        @if($showAction)
-            <button class="text-sm font-bold text-lime-700 bg-lime-50 border border-lime-200 px-3 py-1.5 rounded-full">
-                View More
-            </button>
+        @if ($showAction && $actionHref)
+            <a href="{{ $actionHref }}" class="btn-ghost-neon !min-h-[40px] !px-4 !py-2 !text-xs">
+                {{ $actionLabel }}
+            </a>
         @endif
-
     </div>
 
     {{ $slot }}
-
-</div>
+</section>

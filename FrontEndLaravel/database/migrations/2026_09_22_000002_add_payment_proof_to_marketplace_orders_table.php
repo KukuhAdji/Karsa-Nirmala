@@ -9,7 +9,7 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('marketplace_orders', function (Blueprint $table) {
-            $table->string('payment_proof')->nullable()->after('total_price');
+            $table->string('payment_proof')->nullable()->after('status');
         });
     }
 

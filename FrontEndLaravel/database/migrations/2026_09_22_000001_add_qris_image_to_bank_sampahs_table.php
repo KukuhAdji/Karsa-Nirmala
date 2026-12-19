@@ -9,7 +9,7 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('bank_sampahs', function (Blueprint $table) {
-            $table->string('qris_image')->nullable()->after('longitude');
+            $table->string('qris_image')->nullable()->after('waste_type');
         });
     }
 

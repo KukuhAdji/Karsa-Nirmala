@@ -36,6 +36,11 @@ class BankSampah extends Model
 
     public function marketplaceProducts(): HasMany
     {
-        return $this->hasMany(MarketplaceProduct::class);
+        return $this->hasMany(MarketplaceProduct::class, 'bank_sampah_id');
+    }
+
+    public function users(): HasMany
+    {
+        return $this->hasMany(User::class, 'bank_sampah_id');
     }
 }

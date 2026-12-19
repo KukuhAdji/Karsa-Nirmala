@@ -1,943 +1,371 @@
 @extends('layouts.guest')
 
+@section('title', 'Karsa Nirmala - Sistem Cerdas Pengelolaan Sampah & Ekonomi Sirkular')
+
 @section('content')
-
-<nav class="fixed top-0 inset-x-0 z-50 border-b border-slate-200/80 bg-white/90 backdrop-blur-xl">
-    <div class="max-w-7xl mx-auto px-6">
-        <div class="h-20 flex items-center justify-between">
-
-            {{-- Logo --}}
-            <a href="#"
-               class="group flex items-center gap-3"
-               aria-label="Karsa Nirmala Home">
-
-                <div class="relative w-16 h-16 shrink-0">
-                    <img src="{{ asset('images/karsa-nirmala-logo.png') }}" alt="Karsa Nirmala logo" class="h-16 w-16 object-contain scale-[1.8] drop-shadow-sm">
-                </div>
-
-                <div class="leading-tight">
-                    <div class="flex items-center gap-2">
-                        <h1 class="text-xl font-black tracking-tight text-slate-900 transition-colors duration-300 group-hover:text-lime-600">
+    {{-- Sticky Frosted Navigation Track --}}
+    <header class="kn-sticky-track sticky top-0 z-50">
+        <div class="kn-editorial-container">
+            <div class="flex h-20 items-center justify-between gap-4">
+                <a href="{{ route('landing') }}" class="flex items-center gap-3" aria-label="Beranda Karsa Nirmala">
+                    <img
+                        src="{{ asset('images/karsa-nirmala-logo.png') }}"
+                        alt="Logo Karsa Nirmala"
+                        width="52"
+                        height="52"
+                        fetchpriority="high"
+                        class="h-12 w-12 shrink-0 object-contain sm:h-13 sm:w-13"
+                    >
+                    <div class="leading-tight">
+                        <span class="font-editorial block text-xl font-semibold tracking-tight text-[#EEF5F1] sm:text-2xl">
                             Karsa Nirmala
-                        </h1>
-
-                        <span class="hidden sm:inline-flex items-center rounded-full bg-lime-50 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-lime-700 ring-1 ring-inset ring-lime-200">
-                            AI Platform
+                        </span>
+                        <span class="hidden text-xs text-[#A5ADA9] sm:block">
+                            Pengelolaan Sampah &middot; Ekonomi Sirkular
                         </span>
                     </div>
+                </a>
 
-                    <p class="hidden sm:block mt-1 text-xs font-medium text-slate-500">
-                        Sistem Cerdas Pengelolaan Sampah | Ekonomi Sirkular
+                <nav aria-label="Navigasi Utama" class="hidden items-center md:flex">
+                    <div class="kn-pill-track">
+                        <a href="#features" class="kn-pill-item">
+                            Tentang Karsa
+                        </a>
+                        <a href="{{ route('how-it-works') }}" class="kn-pill-item">
+                            Cara Kerja
+                        </a>
+                        <a href="#pertanyaan" class="kn-pill-item">
+                            Tanya Jawab
+                        </a>
+                    </div>
+                </nav>
+
+                <div class="flex items-center gap-2.5">
+                    <a href="{{ route('login') }}" class="btn-pill-neon hidden md:inline-flex !min-h-[46px] !px-5 !py-2.5 !text-sm">
+                        Masuk ke Pemindai
+                    </a>
+
+                    <button
+                        id="mobileMenuToggle"
+                        type="button"
+                        aria-label="Buka menu navigasi"
+                        aria-controls="mobileMenu"
+                        aria-expanded="false"
+                        class="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full border border-[#6F7774] bg-[#0D1513] px-3.5 text-xs font-medium text-[#EEF5F1] transition hover:border-[#8CFC6F] md:hidden"
+                    >
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                        <span>Menu</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        {{-- Mobile Menu Sheet --}}
+        <div id="mobileMenu" class="hidden border-t border-[#424947] bg-[#0D1513] md:hidden">
+            <nav aria-label="Navigasi Seluler" class="kn-editorial-container space-y-2 py-5">
+                <a href="#features" class="flex min-h-[44px] items-center justify-between rounded-xl px-4 py-2.5 text-sm font-medium text-[#EEF5F1] hover:bg-[#18211F]">
+                    <span>Tentang Karsa</span>
+                </a>
+                <a href="{{ route('how-it-works') }}" class="flex min-h-[44px] items-center justify-between rounded-xl px-4 py-2.5 text-sm font-medium text-[#EEF5F1] hover:bg-[#18211F]">
+                    <span>Cara Kerja</span>
+                </a>
+                <a href="#pertanyaan" class="flex min-h-[44px] items-center justify-between rounded-xl px-4 py-2.5 text-sm font-medium text-[#EEF5F1] hover:bg-[#18211F]">
+                    <span>Tanya Jawab</span>
+                </a>
+                <div class="pt-3">
+                    <a href="{{ route('login') }}" class="btn-pill-neon w-full">
+                        Masuk ke Pemindai
+                    </a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main id="mainContent" class="flex-1">
+        {{-- Signature Neural Hero Band (design.md: 567px+ opening band) --}}
+        <section class="kn-hero-band flex min-h-[580px] items-center border-b border-[#424947]/60 py-20 sm:py-28">
+            <div class="kn-editorial-container">
+                <div class="mx-auto max-w-3xl text-center">
+                    <h1 class="type-display-lg">
+                        Saka Karsa Becik,
+                        <span class="block text-[#8CFC6F]">Tumuju Bawana Resik.</span>
+                    </h1>
+
+                    <p class="type-body-lg mx-auto mt-7 max-w-2xl">
+                        Kenali kategori sampah dari kamera atau berkas foto, pelajari langkah pengelolaannya, temukan Bank Sampah terdekat di Surabaya, dan dukung produk daur ulang warga dalam satu ekosistem terhubung.
+                    </p>
+
+                    <div class="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
+                        <a href="{{ route('login') }}" class="btn-pill-neon w-full sm:w-auto">
+                            <span>Mulai Pindai Sampah</span>
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M5 12h14" />
+                                <path d="m13 6 6 6-6 6" />
+                            </svg>
+                        </a>
+
+                        <a href="{{ route('how-it-works') }}" class="btn-outline-neon w-full sm:w-auto">
+                            Pelajari Cara Kerja Sistem
+                        </a>
+                    </div>
+
+                    <p class="type-mono-sm mt-10 text-[#A5ADA9]">
+                        Klasifikasi Citra &middot; Peta GIS Surabaya &middot; Katalog Daur Ulang
                     </p>
                 </div>
-            </a>
-
-            {{-- Desktop Navigation --}}
-            <div class="hidden md:flex items-center rounded-full border border-slate-200 bg-slate-50/80 p-1.5 shadow-sm">
-                <a href="#features"
-                   class="group relative rounded-full px-5 py-2 text-sm font-semibold text-slate-600 transition duration-200 hover:bg-white hover:text-lime-700 hover:shadow-sm">
-                    Tentang Karsa
-                </a>
-
-                <a href="{{ route('how-it-works') }}"
-                   class="group relative rounded-full px-5 py-2 text-sm font-semibold text-slate-600 transition duration-200 hover:bg-white hover:text-lime-700 hover:shadow-sm">
-                    How It Works
-                </a>
             </div>
+        </section>
 
-            {{-- Desktop Actions and Mobile Toggle --}}
-            <div class="flex items-center gap-3">
-
-                <a href="{{ route('login') }}"
-                   class="hidden md:inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-lime-500 to-green-600 px-5 text-sm font-bold text-white shadow-lg shadow-lime-500/20 transition duration-200 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-lime-500/30 focus:outline-none focus:ring-4 focus:ring-lime-200">
-                    Get Started
-
-                    <svg xmlns="http://www.w3.org/2000/svg"
-                         viewBox="0 0 24 24"
-                         fill="none"
-                         stroke="currentColor"
-                         stroke-width="2"
-                         stroke-linecap="round"
-                         stroke-linejoin="round"
-                         class="w-4 h-4">
-                        <path d="M5 12h14"></path>
-                        <path d="m13 6 6 6-6 6"></path>
-                    </svg>
-                </a>
-
-                <button id="mobileMenuToggle"
-                        type="button"
-                        class="md:hidden inline-flex h-11 w-11 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-slate-700 transition duration-200 hover:border-lime-300 hover:bg-lime-50 hover:text-lime-700 focus:outline-none focus:ring-4 focus:ring-lime-100"
-                        aria-label="Open navigation menu"
-                        aria-controls="mobileMenu"
-                        aria-expanded="false">
-                    <svg xmlns="http://www.w3.org/2000/svg"
-                         class="w-5 h-5"
-                         fill="none"
-                         viewBox="0 0 24 24"
-                         stroke="currentColor">
-                        <path stroke-linecap="round"
-                              stroke-linejoin="round"
-                              stroke-width="2"
-                              d="M4 6h16M4 12h16M4 18h16" />
-                    </svg>
-                </button>
-
-            </div>
-        </div>
-    </div>
-
-    {{-- Mobile Navigation --}}
-    <div id="mobileMenu"
-         class="md:hidden hidden border-t border-slate-200 bg-white/95 backdrop-blur-xl">
-        <div class="max-w-7xl mx-auto px-6 py-5">
-
-            <div class="space-y-1">
-                <a href="#features"
-                   class="flex items-center justify-between rounded-xl px-4 py-3 text-sm font-bold text-slate-700 transition hover:bg-lime-50 hover:text-lime-700">
-                    <span>About Karsa</span>
-
-                    <svg xmlns="http://www.w3.org/2000/svg"
-                         viewBox="0 0 24 24"
-                         fill="none"
-                         stroke="currentColor"
-                         stroke-width="2"
-                         class="w-4 h-4">
-                        <path d="m9 18 6-6-6-6"></path>
-                    </svg>
-                </a>
-
-                <a href="{{ route('how-it-works') }}"
-                   class="flex items-center justify-between rounded-xl px-4 py-3 text-sm font-bold text-slate-700 transition hover:bg-lime-50 hover:text-lime-700">
-                    <span>How It Works</span>
-
-                    <svg xmlns="http://www.w3.org/2000/svg"
-                         viewBox="0 0 24 24"
-                         fill="none"
-                         stroke="currentColor"
-                         stroke-width="2"
-                         class="w-4 h-4">
-                        <path d="m9 18 6-6-6-6"></path>
-                    </svg>
-                </a>
-
-            </div>
-
-            <div class="mt-5 grid grid-cols-1 gap-3 border-t border-slate-200 pt-5">
-                <a href="{{ route('login') }}"
-                   class="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-lime-500 to-green-600 px-4 py-3 text-sm font-bold text-white shadow-lg shadow-lime-500/20 transition hover:shadow-xl">
-                    Get Started
-
-                    <svg xmlns="http://www.w3.org/2000/svg"
-                         viewBox="0 0 24 24"
-                         fill="none"
-                         stroke="currentColor"
-                         stroke-width="2"
-                         class="w-4 h-4">
-                        <path d="M5 12h14"></path>
-                        <path d="m13 6 6 6-6 6"></path>
-                    </svg>
-                </a>
-            </div>
-
-        </div>
-    </div>
-</nav>
-
-<section class="relative overflow-hidden bg-gradient-to-b from-lime-50 via-white to-white pt-36 pb-24">
-
-    {{-- Decorative background --}}
-    <div class="pointer-events-none absolute -left-32 top-16 h-96 w-96 rounded-full bg-lime-200/40 blur-3xl"></div>
-    <div class="pointer-events-none absolute -right-32 top-24 h-96 w-96 rounded-full bg-emerald-200/30 blur-3xl"></div>
-
-    <div class="pointer-events-none absolute inset-0 opacity-[0.035]"
-         style="background-image: radial-gradient(#65a30d 1px, transparent 1px); background-size: 28px 28px;">
-    </div>
-
-    <div class="relative max-w-7xl mx-auto px-6">
-
-        <div class="grid items-center gap-14 lg:grid-cols-[1.05fr_0.95fr]">
-
-            {{-- Hero content --}}
-            <div class="max-w-3xl">
-
-                <div class="mb-7 inline-flex items-center gap-2 rounded-full border border-lime-200 bg-white/80 px-4 py-2 text-sm font-bold text-lime-700 shadow-sm backdrop-blur">
-                    <span class="flex h-7 w-7 items-center justify-center rounded-full bg-lime-100 text-lime-700">
-                        <svg xmlns="http://www.w3.org/2000/svg"
-                             viewBox="0 0 24 24"
-                             fill="none"
-                             stroke="currentColor"
-                             stroke-width="2"
-                             stroke-linecap="round"
-                             stroke-linejoin="round"
-                             class="h-4 w-4">
-                            <path d="M12 22V8"></path>
-                            <path d="M5 12H2a10 10 0 0 0 10 10"></path>
-                            <path d="M22 2a10 10 0 0 1-10 10V7a5 5 0 0 1 5-5Z"></path>
-                        </svg>
-                    </span>
-                    AI Powered Environmental Platform
-                </div>
-
-                <h1 class="max-w-3xl text-4xl font-black leading-[1.08] tracking-tight text-slate-900 sm:text-5xl lg:text-6xl">
-                    Saka Karsa Becik
-                    <span class="bg-gradient-to-r from-lime-500 to-green-600 bg-clip-text text-transparent">
-                        Tumuju Bawana Resik
-                    </span>
-                </h1>
-
-                <p class="mt-7 max-w-2xl text-lg leading-8 text-slate-500 sm:text-xl">
-                    Kenali sampah secara instan dengan teknologi AI, 
-                    temukan cara pengolahan yang tepat, dan mulai perubahan baik dari langkah sederhana.
-                </p>
-
-                <div class="mt-9 flex flex-col gap-4 sm:flex-row sm:flex-wrap">
-
-                    {{-- Primary button --}}
-                    <div class="group relative w-full sm:w-auto">
-                        <div class="absolute -inset-1 rounded-2xl bg-gradient-to-r from-lime-400 to-green-500 opacity-0 blur-lg transition duration-300 group-hover:opacity-70"></div>
-
-                        <a href="{{ route('login') }}"
-                           class="relative inline-flex h-14 w-full items-center justify-center gap-3 overflow-hidden rounded-2xl bg-gradient-to-r from-lime-500 to-green-600 px-7 text-base font-bold text-white shadow-lg shadow-lime-500/25 transition duration-300 hover:-translate-y-1 hover:shadow-2xl hover:shadow-lime-500/30 focus:outline-none focus:ring-4 focus:ring-lime-200 sm:w-auto">
-
-                            <span class="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/25 to-transparent transition-transform duration-700 group-hover:translate-x-full"></span>
-
-                            <svg xmlns="http://www.w3.org/2000/svg"
-                                 viewBox="0 0 24 24"
-                                 fill="none"
-                                 stroke="currentColor"
-                                 stroke-width="2"
-                                 stroke-linecap="round"
-                                 stroke-linejoin="round"
-                                 class="relative h-5 w-5 transition duration-300 group-hover:rotate-6 group-hover:scale-110">
-                                <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3Z"></path>
-                                <circle cx="12" cy="13" r="3"></circle>
-                            </svg>
-
-                            <span class="relative">Start Scanning</span>
-
-                            <svg xmlns="http://www.w3.org/2000/svg"
-                                 viewBox="0 0 24 24"
-                                 fill="none"
-                                 stroke="currentColor"
-                                 stroke-width="2"
-                                 stroke-linecap="round"
-                                 stroke-linejoin="round"
-                                 class="relative h-5 w-5 transition-transform duration-300 group-hover:translate-x-1">
-                                <path d="M5 12h14"></path>
-                                <path d="m13 6 6 6-6 6"></path>
-                            </svg>
-                        </a>
+        {{-- Asymmetric Editorial Narrative & Real Taxonomy Overview --}}
+        <section class="py-16 sm:py-24">
+            <div class="kn-editorial-container">
+                <div class="grid items-start gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
+                    <div class="kn-reveal">
+                        <p class="type-mono-sm text-[#8CFC6F]">Cakupan Klasifikasi</p>
+                        <h2 class="type-headline-md mt-4">
+                            Dari pemilahan rumah tangga hingga penyaluran ke Bank Sampah.
+                        </h2>
+                        <p class="type-body-lg mt-5">
+                            Setiap foto yang Anda pindai dipetakan dari 13 kelas objek sampah spesifik ke kelompok pengelolaan yang tepat, dilengkapi saran pemilahan serta rujukan titik Bank Sampah di sekitar Anda.
+                        </p>
+                        <div class="mt-8 border-t border-[#424947] pt-6">
+                            <dl class="grid grid-cols-2 gap-6">
+                                <div>
+                                    <dt class="type-mono-sm text-xs text-[#A5ADA9]">Objek Terlatih</dt>
+                                    <dd class="font-editorial mt-2 text-3xl font-semibold text-[#EEF5F1]">13 kelas objek</dd>
+                                    <p class="mt-1 text-xs text-[#A5ADA9]">Botol plastik, kaca, kardus, kertas, baterai, sisa makanan, dan lainnya.</p>
+                                </div>
+                                <div>
+                                    <dt class="type-mono-sm text-xs text-[#A5ADA9]">Jaringan GIS</dt>
+                                    <dd class="font-editorial mt-2 text-3xl font-semibold text-[#00E3FD]">15 Bank Sampah</dd>
+                                    <p class="mt-1 text-xs text-[#A5ADA9]">Terpetakan di wilayah Surabaya lengkap dengan jadwal operasional.</p>
+                                </div>
+                            </dl>
+                        </div>
                     </div>
 
-                    {{-- Secondary button --}}
-                    <div class="group relative w-full sm:w-auto">
-                        <div class="absolute -inset-1 rounded-2xl bg-lime-300/50 opacity-0 blur-lg transition duration-300 group-hover:opacity-70"></div>
+                    <div class="kn-panel kn-reveal p-6 sm:p-8">
+                        <p class="type-mono-sm text-xs text-[#00E3FD]">Kelompok Sampah yang Dikenali</p>
+                        <div class="mt-5 divide-y divide-[#424947]">
+                            <div class="py-4 first:pt-0">
+                                <div class="flex items-center justify-between gap-3">
+                                    <h3 class="font-editorial text-2xl font-semibold text-[#EEF5F1]">Organik</h3>
+                                    <span class="kn-badge kn-badge--primary">Kompos &amp; Biopori</span>
+                                </div>
+                                <p class="mt-1.5 text-sm leading-relaxed text-[#A5ADA9]">
+                                    Sisa makanan, buah, dan sayuran yang dapat diolah menjadi kompos rumah tangga atau pupuk tanaman.
+                                </p>
+                            </div>
 
-                        <a href="#features"
-                           class="relative inline-flex h-14 w-full items-center justify-center gap-3 rounded-2xl border border-slate-200 bg-white/90 px-7 text-base font-bold text-slate-700 shadow-sm backdrop-blur transition duration-300 hover:-translate-y-1 hover:border-lime-300 hover:bg-lime-50 hover:text-lime-700 hover:shadow-xl hover:shadow-lime-500/10 focus:outline-none focus:ring-4 focus:ring-lime-100 sm:w-auto">
+                            <div class="py-4">
+                                <div class="flex items-center justify-between gap-3">
+                                    <h3 class="font-editorial text-2xl font-semibold text-[#EEF5F1]">Anorganik</h3>
+                                    <span class="kn-badge kn-badge--cyan">Setor Daur Ulang</span>
+                                </div>
+                                <p class="mt-1.5 text-sm leading-relaxed text-[#A5ADA9]">
+                                    Botol plastik, cup plastik, bungkus kemasan, botol kaca, kaleng minuman, kertas, kardus, pakaian, dan sepatu.
+                                </p>
+                            </div>
 
-                            <span>Learn More</span>
-
-                            <span class="flex h-7 w-7 items-center justify-center rounded-full bg-slate-100 transition duration-300 group-hover:bg-lime-200 group-hover:text-lime-800">
-                                <svg xmlns="http://www.w3.org/2000/svg"
-                                     viewBox="0 0 24 24"
-                                     fill="none"
-                                     stroke="currentColor"
-                                     stroke-width="2"
-                                     stroke-linecap="round"
-                                     stroke-linejoin="round"
-                                     class="h-4 w-4 transition-transform duration-300 group-hover:translate-y-0.5">
-                                    <path d="m6 9 6 6 6-6"></path>
-                                </svg>
-                            </span>
-                        </a>
+                            <div class="py-4 last:pb-0">
+                                <div class="flex items-center justify-between gap-3">
+                                    <h3 class="font-editorial text-2xl font-semibold text-[#EEF5F1]">Limbah Elektronik (E-Waste)</h3>
+                                    <span class="kn-badge kn-badge--violet">Penanganan Khusus</span>
+                                </div>
+                                <p class="mt-1.5 text-sm leading-relaxed text-[#A5ADA9]">
+                                    Baterai dan aki bekas yang memerlukan pengumpulan terpisah agar komponen berbahayanya tidak mencemari tanah.
+                                </p>
+                            </div>
+                        </div>
                     </div>
-
                 </div>
-
-                <div class="mt-8 flex flex-wrap gap-3 text-sm font-semibold text-slate-500">
-                    <span class="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white/80 px-3 py-2 shadow-sm">
-                        <span class="h-2 w-2 rounded-full bg-lime-500 shadow-[0_0_10px_rgba(132,204,22,0.8)]"></span>
-                        Instant classification
-                    </span>
-
-                    <span class="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white/80 px-3 py-2 shadow-sm">
-                        <span class="h-2 w-2 rounded-full bg-green-500 shadow-[0_0_10px_rgba(34,197,94,0.8)]"></span>
-                        Economic value insights
-                    </span>
-
-                     <span class="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white/80 px-3 py-2 shadow-sm">
-                        <span class="h-2 w-2 rounded-full bg-green-500 shadow-[0_0_10px_rgba(34,197,94,0.8)]"></span>
-                        Geographic Information System (GIS) integration
-                    </span>
-                </div>
-
             </div>
+        </section>
 
-            {{-- Waste category showcase --}}
-            <div class="group relative">
+        {{-- Core Features: Flagship Lead + 2-Column Responsive Glassmorphic Cards --}}
+        <section id="features" class="kn-section-transition border-t border-[#424947]/60 py-20 sm:py-28">
+            <div class="kn-editorial-container">
+                <div class="max-w-2xl kn-reveal">
+                    <p class="type-mono-sm text-[#8CFC6F]">Ekosistem Karsa Nirmala</p>
+                    <h2 class="type-headline-lg mt-4">
+                        Empat ruang kerja yang saling menyambung.
+                    </h2>
+                    <p class="type-body-lg mt-4">
+                        Mulai dari mengenali satu jenis sampah di tangan Anda hingga menemukan fasilitas pengolahan dan produk sirkular dari Bank Sampah mitra.
+                    </p>
+                </div>
 
-                <div class="absolute -inset-4 rounded-[40px] bg-gradient-to-br from-lime-300/50 via-green-300/30 to-emerald-300/40 opacity-60 blur-3xl transition duration-500 group-hover:opacity-90"></div>
-
-                <div class="relative overflow-hidden rounded-[34px] border border-white/80 bg-white/85 p-6 shadow-[0_24px_80px_rgba(15,23,42,0.14)] ring-1 ring-slate-200/70 backdrop-blur-xl transition duration-500 group-hover:-translate-y-1 group-hover:shadow-[0_28px_90px_rgba(34,197,94,0.20)] sm:p-8">
-
-                    <div class="absolute -right-16 -top-16 h-48 w-48 rounded-full bg-lime-100/80 blur-2xl"></div>
-                    <div class="absolute -bottom-20 -left-16 h-48 w-48 rounded-full bg-emerald-100/70 blur-2xl"></div>
-
-                    <div class="relative mb-6 flex items-center justify-between gap-4">
-
+                {{-- Flagship Feature Card (Full-width hierarchy anchor, R-14) --}}
+                <article class="kn-feature-card kn-reveal mt-12">
+                    <div class="grid items-center gap-8 lg:grid-cols-[1.15fr_0.85fr]">
                         <div>
-                            <p class="text-xs font-bold uppercase tracking-[0.18em] text-lime-600">
-                                Waste Categories
+                            <p class="type-mono-sm text-[#8CFC6F]">01 &middot; Computer Vision MobileNetV2</p>
+                            <h3 class="type-headline-md mt-3">
+                                Pemindai Sampah Kamera &amp; Unggah Citra
+                            </h3>
+                            <p class="type-body-lg mt-4">
+                                Arahkan kamera perangkat atau pilih foto dari galeri. Model klasifikasi membaca pola visual objek, menampilkan persentase keyakinan, menyusun langkah pemilahan, dan menyimpan riwayatnya ke akun Anda.
                             </p>
-
-                            <h2 class="mt-1 text-xl font-black text-slate-900">
-                                Identify. Learn. Take Action.
-                            </h2>
+                            <div class="mt-7 flex flex-wrap gap-3">
+                                <a href="{{ route('login') }}" class="btn-pill-neon !min-h-[46px] !px-5 !py-2.5 !text-sm">
+                                    Coba Pemindai Sekarang
+                                </a>
+                                <a href="{{ route('how-it-works') }}" class="btn-ghost-neon">
+                                    Lihat Alur Pemindaian
+                                </a>
+                            </div>
                         </div>
 
-                        <span class="inline-flex items-center gap-2 rounded-full border border-lime-200 bg-lime-50 px-3 py-1.5 text-xs font-bold text-lime-700">
-                            <span class="h-2 w-2 rounded-full bg-lime-500 shadow-[0_0_10px_rgba(132,204,22,0.8)]"></span>
-                            AI Ready
-                        </span>
-
+                        <div class="kn-media-frame border border-[#424947] p-6">
+                            <p class="type-mono-sm text-xs text-[#00E3FD]">Contoh Keluaran Klasifikasi</p>
+                            <p class="font-editorial mt-3 text-3xl font-semibold text-[#EEF5F1]">Botol Plastik</p>
+                            <p class="mt-1 text-sm text-[#8CFC6F]">Kategori: Anorganik &middot; Tingkat keyakinan terukur</p>
+                            <div class="mt-4 h-2.5 w-full overflow-hidden rounded-full bg-[#18211F]">
+                                <div class="h-full w-4/5 rounded-full bg-gradient-to-r from-[#39FF14] to-[#00E3FD]"></div>
+                            </div>
+                            <ul class="mt-5 space-y-2 text-sm text-[#A5ADA9]">
+                                <li>1. Kosongkan sisa cairan dan bilas botol sebelum disetor.</li>
+                                <li>2. Pisahkan tutup dan tekan botol untuk menghemat ruang simpan.</li>
+                                <li>3. Salurkan ke Bank Sampah terdekat melalui peta GIS.</li>
+                            </ul>
+                        </div>
                     </div>
+                </article>
 
-                    <div class="relative grid grid-cols-1 gap-4 sm:grid-cols-2">
-
-                        {{-- Organic --}}
-                        <div class="group/card relative overflow-hidden rounded-[24px] border border-emerald-200/80 bg-gradient-to-br from-emerald-50 to-green-100/80 p-5 transition duration-300 hover:-translate-y-1.5 hover:border-emerald-300 hover:shadow-[0_18px_40px_rgba(16,185,129,0.22)]">
-
-                            <div class="absolute -right-6 -top-6 h-20 w-20 rounded-full bg-emerald-200/60 blur-xl transition duration-300 group-hover/card:scale-125"></div>
-
-                            <div class="relative flex items-start justify-between">
-                                <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-white text-emerald-600 shadow-md shadow-emerald-500/10 transition duration-300 group-hover/card:-rotate-3 group-hover/card:scale-110">
-                                    <svg xmlns="http://www.w3.org/2000/svg"
-                                         viewBox="0 0 24 24"
-                                         fill="none"
-                                         stroke="currentColor"
-                                         stroke-width="2"
-                                         stroke-linecap="round"
-                                         stroke-linejoin="round"
-                                         class="h-6 w-6">
-                                        <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 18 2 18 2c1 5-1 10-5 12"></path>
-                                        <path d="M2 21c0-3 1.85-5.36 5.08-6.94C9.33 12.96 12 12 16 12"></path>
-                                    </svg>
-                                </div>
-
-                                <span class="rounded-full bg-white/80 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-emerald-700">
-                                    Natural
-                                </span>
-                            </div>
-
-                            <div class="relative mt-5">
-                                <h3 class="text-lg font-black text-slate-900">Organic</h3>
-                                <p class="mt-1 text-xs font-medium text-slate-500">
-                                    Food and natural waste
-                                </p>
-                            </div>
-
+                {{-- Responsive 2-Column Glassmorphic Feature Grid (design.md spec) --}}
+                <div class="kn-card-grid-2 mt-8">
+                    <article class="kn-feature-card kn-reveal flex flex-col justify-between">
+                        <div>
+                            <p class="type-mono-sm text-[#00E3FD]">02 &middot; Peta Interaktif Leaflet</p>
+                            <h3 class="font-editorial mt-3 text-3xl font-semibold tracking-tight text-[#EEF5F1]">
+                                Sistem Informasi Geografis Bank Sampah
+                            </h3>
+                            <p class="type-body-md mt-4">
+                                Pantau titik lokasi Bank Sampah di Surabaya secara langsung, lihat status jam buka harian, hitung jarak dari posisi GPS Anda, dan buka navigasi Google Maps maupun kontak WhatsApp pengelola.
+                            </p>
                         </div>
-
-                        {{-- Anorganic --}}
-                        <div class="group/card relative overflow-hidden rounded-[24px] border border-blue-200/80 bg-gradient-to-br from-blue-50 to-cyan-100/80 p-5 transition duration-300 hover:-translate-y-1.5 hover:border-blue-300 hover:shadow-[0_18px_40px_rgba(59,130,246,0.22)]">
-
-                            <div class="absolute -right-6 -top-6 h-20 w-20 rounded-full bg-blue-200/60 blur-xl transition duration-300 group-hover/card:scale-125"></div>
-
-                            <div class="relative flex items-start justify-between">
-                                <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-white text-blue-600 shadow-md shadow-blue-500/10 transition duration-300 group-hover/card:rotate-3 group-hover/card:scale-110">
-                                    <svg xmlns="http://www.w3.org/2000/svg"
-                                         viewBox="0 0 24 24"
-                                         fill="none"
-                                         stroke="currentColor"
-                                         stroke-width="2"
-                                         stroke-linecap="round"
-                                         stroke-linejoin="round"
-                                         class="h-6 w-6">
-                                        <path d="M12 2v6"></path>
-                                        <path d="m5 9 7-4 7 4-7 4Z"></path>
-                                        <path d="m5 9v6l7 4 7-4V9"></path>
-                                        <path d="M12 13v6"></path>
-                                    </svg>
-                                </div>
-
-                                <span class="rounded-full bg-white/80 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-blue-700">
-                                    Recyclable
-                                </span>
-                            </div>
-
-                            <div class="relative mt-5">
-                                <h3 class="text-lg font-black text-slate-900">Anorganic</h3>
-                                <p class="mt-1 text-xs font-medium text-slate-500">
-                                    Plastic, glass, and metal
-                                </p>
-                            </div>
-
+                        <div class="mt-6 border-t border-[#424947] pt-4 text-xs font-mono-telemetry uppercase tracking-wider text-[#A5ADA9]">
+                            Deteksi jarak terdekat &middot; Filter status buka/tutup
                         </div>
+                    </article>
 
-                        {{-- E-Waste --}}
-                        <div class="group/card relative overflow-hidden rounded-[24px] border border-purple-200/80 bg-gradient-to-br from-purple-50 to-violet-100/80 p-5 transition duration-300 hover:-translate-y-1.5 hover:border-purple-300 hover:shadow-[0_18px_40px_rgba(168,85,247,0.22)]">
-
-                            <div class="absolute -right-6 -top-6 h-20 w-20 rounded-full bg-purple-200/60 blur-xl transition duration-300 group-hover/card:scale-125"></div>
-
-                            <div class="relative flex items-start justify-between">
-                                <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-white text-purple-600 shadow-md shadow-purple-500/10 transition duration-300 group-hover/card:-rotate-3 group-hover/card:scale-110">
-                                    <svg xmlns="http://www.w3.org/2000/svg"
-                                         viewBox="0 0 24 24"
-                                         fill="none"
-                                         stroke="currentColor"
-                                         stroke-width="2"
-                                         stroke-linecap="round"
-                                         stroke-linejoin="round"
-                                         class="h-6 w-6">
-                                        <rect width="18" height="12" x="3" y="4" rx="2"></rect>
-                                        <path d="M8 20h8"></path>
-                                        <path d="M12 16v4"></path>
-                                        <path d="M8 9h2"></path>
-                                        <path d="M14 9h2"></path>
-                                    </svg>
-                                </div>
-
-                                <span class="rounded-full bg-white/80 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-purple-700">
-                                    Electronic
-                                </span>
+                    <article class="kn-feature-card kn-reveal flex flex-col justify-between">
+                        <div>
+                            <div class="kn-media-frame mb-5 h-44">
+                                <img
+                                    src="{{ asset('images/tas-belanja-kain-daur ulang.jpg') }}"
+                                    alt="Produk tas belanja hasil daur ulang Bank Sampah"
+                                    width="640"
+                                    height="360"
+                                    loading="lazy"
+                                    class="h-full w-full object-cover"
+                                >
                             </div>
-
-                            <div class="relative mt-5">
-                                <h3 class="text-lg font-black text-slate-900">E-Waste</h3>
-                                <p class="mt-1 text-xs font-medium text-slate-500">
-                                    Electronic devices and parts
-                                </p>
-                            </div>
-
+                            <p class="type-mono-sm text-[#8CFC6F]">03 &middot; Ekonomi Sirkular</p>
+                            <h3 class="font-editorial mt-3 text-3xl font-semibold tracking-tight text-[#EEF5F1]">
+                                Marketplace Produk Olahan Daur Ulang
+                            </h3>
+                            <p class="type-body-md mt-4">
+                                Jelajahi katalog karya daur ulang dari masing-masing Bank Sampah, lakukan pemesanan dengan pembayaran QRIS resmi milik unit Bank Sampah terkait, dan pantau verifikasi pesanan dari akun Anda.
+                            </p>
                         </div>
+                    </article>
 
-                        {{-- Residue --}}
-                        <div class="group/card relative overflow-hidden rounded-[24px] border border-amber-200/80 bg-gradient-to-br from-amber-50 to-orange-100/80 p-5 transition duration-300 hover:-translate-y-1.5 hover:border-amber-300 hover:shadow-[0_18px_40px_rgba(245,158,11,0.22)]">
-
-                            <div class="absolute -right-6 -top-6 h-20 w-20 rounded-full bg-amber-200/60 blur-xl transition duration-300 group-hover/card:scale-125"></div>
-
-                            <div class="relative flex items-start justify-between">
-                                <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-white text-amber-600 shadow-md shadow-amber-500/10 transition duration-300 group-hover/card:rotate-3 group-hover/card:scale-110">
-                                    <svg xmlns="http://www.w3.org/2000/svg"
-                                         viewBox="0 0 24 24"
-                                         fill="none"
-                                         stroke="currentColor"
-                                         stroke-width="2"
-                                         stroke-linecap="round"
-                                         stroke-linejoin="round"
-                                         class="h-6 w-6">
-                                        <path d="M3 6h18"></path>
-                                        <path d="M8 6V4h8v2"></path>
-                                        <path d="m19 6-1 14H6L5 6"></path>
-                                        <path d="M10 11v5"></path>
-                                        <path d="M14 11v5"></path>
-                                    </svg>
-                                </div>
-
-                                <span class="rounded-full bg-white/80 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-amber-700">
-                                    Residual
-                                </span>
-                            </div>
-
-                            <div class="relative mt-5">
-                                <h3 class="text-lg font-black text-slate-900">Residu</h3>
-                                <p class="mt-1 text-xs font-medium text-slate-500">
-                                    Non-recyclable remaining waste
-                                </p>
-                            </div>
-
-                        </div>
-
-                    </div>
-
-                    <div class="relative mt-5 flex items-center justify-between rounded-2xl border border-slate-200 bg-white/80 px-4 py-3 shadow-sm">
-
-                        <div class="flex items-center gap-3">
-                            <div class="relative flex h-9 w-9 items-center justify-center rounded-xl bg-lime-100 text-lime-700">
-                                <span class="absolute inset-0 animate-ping rounded-xl bg-lime-300 opacity-20"></span>
-                                <svg xmlns="http://www.w3.org/2000/svg"
-                                     viewBox="0 0 24 24"
-                                     fill="none"
-                                     stroke="currentColor"
-                                     stroke-width="2"
-                                     stroke-linecap="round"
-                                     stroke-linejoin="round"
-                                     class="relative h-4 w-4">
-                                    <path d="M12 2a10 10 0 1 0 10 10"></path>
-                                    <path d="m16 8-4.5 4.5L9 10"></path>
-                                </svg>
-                            </div>
-
+                    <article class="kn-feature-card kn-reveal flex flex-col justify-between lg:col-span-2">
+                        <div class="grid items-center gap-6 md:grid-cols-[auto_1fr_auto]">
+                            <img
+                                src="{{ asset('images/chatbot-avatar-peri.png') }}"
+                                alt="Ilustrasi Asisten Edukasi Peri Nirmala"
+                                width="72"
+                                height="72"
+                                loading="lazy"
+                                class="h-18 w-18 rounded-2xl border border-[#8CFC6F]/40 bg-[#0D1513] object-cover"
+                            >
                             <div>
-                                <p class="text-sm font-bold text-slate-900">
-                                    Ready to identify waste
+                                <p class="type-mono-sm text-[#AC8AFF]">04 &middot; Konsultasi Pengelolaan</p>
+                                <h3 class="font-editorial mt-2 text-3xl font-semibold tracking-tight text-[#EEF5F1]">
+                                    Asisten Edukasi Peri Nirmala
+                                </h3>
+                                <p class="type-body-md mt-2">
+                                    Tanyakan cara memilah kemasan berlapis, mengolah kompos tanpa bau, atau menyiapkan setoran sampah bernilai ekonomi melalui percakapan interaktif yang terhubung ke layanan bahasa Karsa Nirmala.
                                 </p>
-                                <p class="text-xs text-slate-500">
-                                    Upload or capture an image to begin
-                                </p>
                             </div>
+                            <a href="{{ route('login') }}" class="btn-outline-neon shrink-0">
+                                Mulai Bertanya
+                            </a>
                         </div>
+                    </article>
+                </div>
+            </div>
+        </section>
 
-                        <span class="hidden rounded-full bg-lime-100 px-3 py-1 text-xs font-bold text-lime-700 sm:inline-flex">
-                            Live
-                        </span>
-
-                    </div>
-
+        {{-- Signature Question Accordion (design.md: faq-row 75px hairline) --}}
+        <section id="pertanyaan" class="border-t border-[#424947]/60 py-20 sm:py-24">
+            <div class="kn-editorial-container">
+                <div class="max-w-2xl kn-reveal">
+                    <p class="type-mono-sm text-[#00E3FD]">Pertanyaan Pengguna</p>
+                    <h2 class="type-headline-md mt-3">
+                        Hal penting sebelum memindai dan menyetor sampah.
+                    </h2>
                 </div>
 
+                <div class="mt-10 border-t border-[#424947]">
+                    <details class="kn-faq-row group">
+                        <summary class="kn-faq-summary">
+                            <span>Jenis sampah apa saja yang dapat dikenali oleh Pemindai Karsa Nirmala?</span>
+                            <span class="font-mono-telemetry text-sm text-[#8CFC6F] transition group-open:rotate-45" aria-hidden="true">+</span>
+                        </summary>
+                        <div class="pb-6 pr-8 text-base leading-relaxed text-[#A5ADA9]">
+                            Pemindai mengenali 13 kelas objek sampah harian: aki, baterai, botol kaca, botol plastik, buah dan sayur, bungkus plastik makanan, cup plastik, kaleng minuman, kardus, kertas, pakaian, sepatu, serta sisa makanan. Setiap objek otomatis dikelompokkan ke kategori Organik, Anorganik, atau Limbah Elektronik.
+                        </div>
+                    </details>
+
+                    <details class="kn-faq-row group">
+                        <summary class="kn-faq-summary">
+                            <span>Bagaimana cara menemukan Bank Sampah terdekat setelah hasil scan keluar?</span>
+                            <span class="font-mono-telemetry text-sm text-[#8CFC6F] transition group-open:rotate-45" aria-hidden="true">+</span>
+                        </summary>
+                        <div class="pb-6 pr-8 text-base leading-relaxed text-[#A5ADA9]">
+                            Saat izin lokasi diaktifkan di peramban, halaman Pemindai maupun halaman Peta GIS menghitung jarak dari koordinat Anda ke 15 Bank Sampah terdaftar di Surabaya dan mengurutkan titik terdekat beserta tautan rute Google Maps.
+                        </div>
+                    </details>
+
+                    <details class="kn-faq-row group">
+                        <summary class="kn-faq-summary">
+                            <span>Bagaimana mekanisme pembayaran produk daur ulang di Marketplace?</span>
+                            <span class="font-mono-telemetry text-sm text-[#8CFC6F] transition group-open:rotate-45" aria-hidden="true">+</span>
+                        </summary>
+                        <div class="pb-6 pr-8 text-base leading-relaxed text-[#A5ADA9]">
+                            Setiap Bank Sampah mengelola katalog produk dan kode QRIS resminya sendiri. Pembeli memilih jumlah produk, memindai QRIS Bank Sampah terkait, lalu mengunggah bukti pembayaran pada formulir pesanan untuk diverifikasi langsung oleh admin Bank Sampah tersebut.
+                        </div>
+                    </details>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    {{-- Editorial Footer --}}
+    <footer class="border-t border-[#424947] bg-[#0D1513] py-14">
+        <div class="kn-editorial-container flex flex-col items-start justify-between gap-8 sm:flex-row sm:items-center">
+            <div>
+                <p class="font-editorial text-2xl font-semibold text-[#EEF5F1]">
+                    Karsa Nirmala
+                </p>
+                <p class="mt-2 text-sm text-[#A5ADA9]">
+                    Sistem Cerdas Rekomendasi Pengelolaan Sampah Terintegrasi Computer Vision, GIS, dan Asisten Edukasi.
+                </p>
             </div>
 
+            <div class="flex flex-wrap items-center gap-3">
+                <a href="{{ route('how-it-works') }}" class="btn-ghost-neon">
+                    Cara Kerja
+                </a>
+                <a href="{{ route('login') }}" class="btn-pill-neon !min-h-[46px] !px-5 !py-2.5 !text-sm">
+                    Masuk Akun
+                </a>
+            </div>
         </div>
-
-    </div>
-
-</section>
-
-{{-- PLATFORM HIGHLIGHTS --}}
-<section class="relative overflow-hidden bg-white py-20">
-
-    {{-- Decorative glow background --}}
-    <div class="pointer-events-none absolute -left-28 top-10 h-72 w-72 rounded-full bg-lime-200/40 blur-3xl"></div>
-    <div class="pointer-events-none absolute -right-28 bottom-0 h-72 w-72 rounded-full bg-green-200/30 blur-3xl"></div>
-
-    <div class="relative max-w-7xl mx-auto px-6">
-
-        <div class="mx-auto mb-12 max-w-3xl text-center">
-            <div class="mb-4 inline-flex items-center gap-2 rounded-full border border-lime-200 bg-lime-50 px-4 py-2 text-xs font-bold uppercase tracking-[0.18em] text-lime-700">
-                <span class="h-2 w-2 rounded-full bg-lime-500 shadow-[0_0_12px_rgba(132,204,22,0.85)]"></span>
-                Karsa Nirmala in Numbers
-            </div>
-
-            <h2 class="text-3xl font-black tracking-tight text-slate-900 md:text-4xl">
-                Intelligent Technology for Environmental Action
-            </h2>
-
-            <p class="mt-4 text-base leading-relaxed text-slate-500 md:text-lg">
-                Karsa Nirmala combines image classification, artificial intelligence, and environmental education
-                to help users identify and manage waste more responsibly.
-            </p>
-        </div>
-
-        <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-
-            {{-- AI Accuracy --}}
-            <div class="group relative">
-                <div class="absolute -inset-1 rounded-[30px] bg-gradient-to-br from-lime-400/60 to-green-500/40 opacity-0 blur-xl transition duration-500 group-hover:opacity-100"></div>
-
-                <div class="relative h-full overflow-hidden rounded-[28px] border border-slate-200 bg-white p-7 shadow-sm transition duration-300 group-hover:-translate-y-2 group-hover:border-lime-300 group-hover:shadow-2xl group-hover:shadow-lime-500/20">
-                    <div class="absolute right-0 top-0 h-28 w-28 rounded-bl-full bg-lime-50 transition duration-300 group-hover:bg-lime-100"></div>
-
-                    <div class="relative">
-                        <div class="mb-7 flex items-center justify-between">
-                            <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-lime-400 to-green-600 text-white shadow-lg shadow-lime-500/30">
-                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-6 w-6">
-                                    <path d="M12 2a10 10 0 1 0 10 10"></path>
-                                    <path d="m16 8-4.5 4.5L9 10"></path>
-                                    <path d="M16 2v6h6"></path>
-                                </svg>
-                            </div>
-
-                            <span class="rounded-full border border-lime-200 bg-lime-50 px-3 py-1 text-xs font-bold text-lime-700">
-                                AI Model
-                            </span>
-                        </div>
-
-                        <h3 class="text-4xl font-black tracking-tight text-lime-600 md:text-5xl">
-                            Up to 90%
-                        </h3>
-
-                        <p class="mt-3 text-base font-black text-slate-900">
-                            AI Accuracy
-                        </p>
-
-                        <p class="mt-2 text-sm leading-6 text-slate-500">
-                            Image classification performance based on the model evaluation results.
-                        </p>
-                    </div>
-
-                    <div class="absolute inset-x-0 bottom-0 h-1 bg-gradient-to-r from-lime-400 to-green-500"></div>
-                </div>
-            </div>
-
-            {{-- Training Images --}}
-            <div class="group relative">
-                <div class="absolute -inset-1 rounded-[30px] bg-gradient-to-br from-cyan-400/50 to-blue-500/40 opacity-0 blur-xl transition duration-500 group-hover:opacity-100"></div>
-
-                <div class="relative h-full overflow-hidden rounded-[28px] border border-slate-200 bg-white p-7 shadow-sm transition duration-300 group-hover:-translate-y-2 group-hover:border-blue-300 group-hover:shadow-2xl group-hover:shadow-blue-500/20">
-                    <div class="absolute right-0 top-0 h-28 w-28 rounded-bl-full bg-blue-50 transition duration-300 group-hover:bg-blue-100"></div>
-
-                    <div class="relative">
-                        <div class="mb-7 flex items-center justify-between">
-                            <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-cyan-400 to-blue-600 text-white shadow-lg shadow-blue-500/30">
-                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-6 w-6">
-                                    <rect width="18" height="18" x="3" y="3" rx="2"></rect>
-                                    <circle cx="9" cy="9" r="2"></circle>
-                                    <path d="m21 15-3.5-3.5a2 2 0 0 0-2.8 0L6 20"></path>
-                                </svg>
-                            </div>
-
-                            <span class="rounded-full border border-blue-200 bg-blue-50 px-3 py-1 text-xs font-bold text-blue-700">
-                                Dataset
-                            </span>
-                        </div>
-
-                        <h3 class="text-4xl font-black tracking-tight text-blue-600 md:text-5xl">
-                            3K+
-                        </h3>
-
-                        <p class="mt-3 text-base font-black text-slate-900">
-                            Training Images
-                        </p>
-
-                        <p class="mt-2 text-sm leading-6 text-slate-500">
-                            Waste images used to train and evaluate the classification model.
-                        </p>
-                    </div>
-
-                    <div class="absolute inset-x-0 bottom-0 h-1 bg-gradient-to-r from-cyan-400 to-blue-500"></div>
-                </div>
-            </div>
-
-            {{-- Waste Categories --}}
-            <div class="group relative">
-                <div class="absolute -inset-1 rounded-[30px] bg-gradient-to-br from-amber-400/50 to-orange-500/40 opacity-0 blur-xl transition duration-500 group-hover:opacity-100"></div>
-
-                <div class="relative h-full overflow-hidden rounded-[28px] border border-slate-200 bg-white p-7 shadow-sm transition duration-300 group-hover:-translate-y-2 group-hover:border-orange-300 group-hover:shadow-2xl group-hover:shadow-orange-500/20">
-                    <div class="absolute right-0 top-0 h-28 w-28 rounded-bl-full bg-orange-50 transition duration-300 group-hover:bg-orange-100"></div>
-
-                    <div class="relative">
-                        <div class="mb-7 flex items-center justify-between">
-                            <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-amber-400 to-orange-600 text-white shadow-lg shadow-orange-500/30">
-                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-6 w-6">
-                                    <path d="M3 6h18"></path>
-                                    <path d="M8 6V4h8v2"></path>
-                                    <path d="m19 6-1 14H6L5 6"></path>
-                                    <path d="M10 11v5"></path>
-                                    <path d="M14 11v5"></path>
-                                </svg>
-                            </div>
-
-                            <span class="rounded-full border border-orange-200 bg-orange-50 px-3 py-1 text-xs font-bold text-orange-700">
-                                Categories
-                            </span>
-                        </div>
-
-                        <h3 class="text-4xl font-black tracking-tight text-orange-600 md:text-5xl">
-                            4
-                        </h3>
-
-                        <p class="mt-3 text-base font-black text-slate-900">
-                            Waste Categories
-                        </p>
-
-                        <p class="mt-2 text-sm leading-6 text-slate-500">
-                            Classification support for organic, inorganic, and electronic waste.
-                        </p>
-                    </div>
-
-                    <div class="absolute inset-x-0 bottom-0 h-1 bg-gradient-to-r from-amber-400 to-orange-500"></div>
-                </div>
-            </div>
-
-            {{-- AI Assistant --}}
-            <div class="group relative">
-                <div class="absolute -inset-1 rounded-[30px] bg-gradient-to-br from-fuchsia-400/50 to-purple-500/40 opacity-0 blur-xl transition duration-500 group-hover:opacity-100"></div>
-
-                <div class="relative h-full overflow-hidden rounded-[28px] border border-slate-200 bg-white p-7 shadow-sm transition duration-300 group-hover:-translate-y-2 group-hover:border-purple-300 group-hover:shadow-2xl group-hover:shadow-purple-500/20">
-                    <div class="absolute right-0 top-0 h-28 w-28 rounded-bl-full bg-purple-50 transition duration-300 group-hover:bg-purple-100"></div>
-
-                    <div class="relative">
-                        <div class="mb-7 flex items-center justify-between">
-                            <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-fuchsia-400 to-purple-600 text-white shadow-lg shadow-purple-500/30">
-                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-6 w-6">
-                                    <path d="M12 8V4H8"></path>
-                                    <rect width="16" height="12" x="4" y="8" rx="2"></rect>
-                                    <path d="M2 14h2"></path>
-                                    <path d="M20 14h2"></path>
-                                    <path d="M9 13v2"></path>
-                                    <path d="M15 13v2"></path>
-                                </svg>
-                            </div>
-
-                            <span class="rounded-full border border-purple-200 bg-purple-50 px-3 py-1 text-xs font-bold text-purple-700">
-                                AI Assistant
-                            </span>
-                        </div>
-
-                        <h3 class="text-4xl font-black tracking-tight text-purple-600 md:text-5xl">
-                            24/7
-                        </h3>
-
-                        <p class="mt-3 text-base font-black text-slate-900">
-                            Education Support
-                        </p>
-
-                        <p class="mt-2 text-sm leading-6 text-slate-500">
-                            Ask questions about sorting, recycling, and sustainable waste management.
-                        </p>
-                    </div>
-
-                    <div class="absolute inset-x-0 bottom-0 h-1 bg-gradient-to-r from-fuchsia-400 to-purple-500"></div>
-                </div>
-            </div>
-
-        </div>
-
-    </div>
-
-</section>
-
-{{-- CORE FEATURES --}}
-<section id="features" class="relative overflow-hidden bg-slate-50 py-24">
-
-    <div class="pointer-events-none absolute left-1/2 top-0 h-px w-full max-w-7xl -translate-x-1/2 bg-gradient-to-r from-transparent via-slate-300 to-transparent"></div>
-    <div class="pointer-events-none absolute left-1/2 top-32 h-80 w-80 -translate-x-1/2 rounded-full bg-lime-100/60 blur-3xl"></div>
-
-    <div class="relative max-w-7xl mx-auto px-6">
-
-        <div class="mb-14 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-            <div class="max-w-3xl">
-                <div class="mb-4 inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-4 py-2 text-xs font-bold uppercase tracking-[0.18em] text-slate-600 shadow-sm">
-                    <span class="h-2 w-2 rounded-full bg-lime-500 shadow-[0_0_12px_rgba(132,204,22,0.85)]"></span>
-                    Core Features
-                </div>
-
-                <h2 class="text-4xl font-black tracking-tight text-slate-900 md:text-5xl">
-                    Everything You Need to Identify and Manage Waste
-                </h2>
-            </div>
-
-            <p class="max-w-md text-base leading-relaxed text-slate-500 lg:text-right">
-                Every Karsa Nirmala feature supports one connected workflow, from waste identification
-                to practical environmental education.
-            </p>
-        </div>
-
-        <div class="grid gap-6 md:grid-cols-2 xl:grid-cols-4">
-
-            {{-- AI Waste Scanner --}}
-            <article class="group relative">
-                <div class="absolute -inset-1 rounded-[32px] bg-gradient-to-br from-lime-400/70 to-green-500/40 opacity-0 blur-xl transition duration-500 group-hover:opacity-100"></div>
-
-                <div class="relative flex min-h-[360px] h-full flex-col overflow-hidden rounded-[30px] border border-slate-200 bg-white p-7 shadow-sm transition duration-300 group-hover:-translate-y-2 group-hover:border-lime-300 group-hover:shadow-2xl group-hover:shadow-lime-500/20">
-                    <div class="absolute -right-10 -top-10 h-32 w-32 rounded-full bg-lime-100 opacity-60 transition duration-500 group-hover:scale-125 group-hover:opacity-100"></div>
-
-                    <div class="relative flex items-start justify-between">
-                        <div class="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-lime-400 to-green-600 text-white shadow-lg shadow-lime-500/30 transition duration-300 group-hover:rotate-3 group-hover:scale-110">
-                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-7 w-7">
-                                <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"></path>
-                                <circle cx="12" cy="13" r="3"></circle>
-                            </svg>
-                        </div>
-
-                        <span class="text-sm font-black text-slate-300 transition duration-300 group-hover:text-lime-500">
-                            01
-                        </span>
-                    </div>
-
-                    <div class="relative mt-8">
-                        <span class="inline-flex rounded-full border border-lime-200 bg-lime-50 px-3 py-1 text-xs font-bold text-lime-700">
-                            MobileNetV2
-                        </span>
-
-                        <h3 class="mt-4 text-xl font-black leading-snug text-slate-900 transition duration-300 group-hover:text-lime-700">
-                            AI Waste Scanner
-                        </h3>
-
-                        <p class="mt-4 text-sm leading-7 text-slate-500">
-                            Upload an image or use the camera to identify waste types automatically
-                            through an image classification model.
-                        </p>
-                    </div>
-
-                    <div class="relative mt-auto flex items-center gap-2 pt-8 text-sm font-bold text-lime-700">
-                        <span>Image classification</span>
-                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1">
-                            <path d="M5 12h14"></path>
-                            <path d="m13 6 6 6-6 6"></path>
-                        </svg>
-                    </div>
-                </div>
-            </article>
-
-            {{-- Nirmala AI Assistant --}}
-            <article class="group relative">
-                <div class="absolute -inset-1 rounded-[32px] bg-gradient-to-br from-fuchsia-400/60 to-purple-500/40 opacity-0 blur-xl transition duration-500 group-hover:opacity-100"></div>
-
-                <div class="relative flex min-h-[360px] h-full flex-col overflow-hidden rounded-[30px] border border-slate-200 bg-white p-7 shadow-sm transition duration-300 group-hover:-translate-y-2 group-hover:border-purple-300 group-hover:shadow-2xl group-hover:shadow-purple-500/20">
-                    <div class="absolute -right-10 -top-10 h-32 w-32 rounded-full bg-purple-100 opacity-60 transition duration-500 group-hover:scale-125 group-hover:opacity-100"></div>
-
-                    <div class="relative flex items-start justify-between">
-                        <div class="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-fuchsia-400 to-purple-600 text-white shadow-lg shadow-purple-500/30 transition duration-300 group-hover:-rotate-3 group-hover:scale-110">
-                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-7 w-7">
-                                <path d="M12 8V4H8"></path>
-                                <rect width="16" height="12" x="4" y="8" rx="2"></rect>
-                                <path d="M2 14h2"></path>
-                                <path d="M20 14h2"></path>
-                                <path d="M9 13v2"></path>
-                                <path d="M15 13v2"></path>
-                            </svg>
-                        </div>
-
-                        <span class="text-sm font-black text-slate-300 transition duration-300 group-hover:text-purple-500">
-                            02
-                        </span>
-                    </div>
-
-                    <div class="relative mt-8">
-                        <span class="inline-flex rounded-full border border-purple-200 bg-purple-50 px-3 py-1 text-xs font-bold text-purple-700">
-                            Google Gemma 4
-                        </span>
-
-                        <h3 class="mt-4 text-xl font-black leading-snug text-slate-900 transition duration-300 group-hover:text-purple-700">
-                            Nirmala AI Assistant
-                        </h3>
-
-                        <p class="mt-4 text-sm leading-7 text-slate-500">
-                            Receive educational answers about waste sorting, recycling,
-                            reuse, and responsible disposal methods.
-                        </p>
-                    </div>
-
-                    <div class="relative mt-auto flex items-center gap-2 pt-8 text-sm font-bold text-purple-700">
-                        <span>Interactive assistance</span>
-                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1">
-                            <path d="M5 12h14"></path>
-                            <path d="m13 6 6 6-6 6"></path>
-                        </svg>
-                    </div>
-                </div>
-            </article>
-
-            {{-- Waste Education --}}
-            <article class="group relative">
-                <div class="absolute -inset-1 rounded-[32px] bg-gradient-to-br from-cyan-400/60 to-blue-500/40 opacity-0 blur-xl transition duration-500 group-hover:opacity-100"></div>
-
-                <div class="relative flex min-h-[360px] h-full flex-col overflow-hidden rounded-[30px] border border-slate-200 bg-white p-7 shadow-sm transition duration-300 group-hover:-translate-y-2 group-hover:border-blue-300 group-hover:shadow-2xl group-hover:shadow-blue-500/20">
-                    <div class="absolute -right-10 -top-10 h-32 w-32 rounded-full bg-blue-100 opacity-60 transition duration-500 group-hover:scale-125 group-hover:opacity-100"></div>
-
-                    <div class="relative flex items-start justify-between">
-                        <div class="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-cyan-400 to-blue-600 text-white shadow-lg shadow-blue-500/30 transition duration-300 group-hover:rotate-3 group-hover:scale-110">
-                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-7 w-7">
-                                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
-                                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
-                            </svg>
-                        </div>
-
-                        <span class="text-sm font-black text-slate-300 transition duration-300 group-hover:text-blue-500">
-                            03
-                        </span>
-                    </div>
-
-                    <div class="relative mt-8">
-                        <span class="inline-flex rounded-full border border-blue-200 bg-blue-50 px-3 py-1 text-xs font-bold text-blue-700">
-                            Education
-                        </span>
-
-                        <h3 class="mt-4 text-xl font-black leading-snug text-slate-900 transition duration-300 group-hover:text-blue-700">
-                            Waste Education
-                        </h3>
-
-                        <p class="mt-4 text-sm leading-7 text-slate-500">
-                            Learn proper waste management methods 
-                            and gain information on the economic value of recyclable waste.
-                        </p>
-                    </div>
-
-                    <div class="relative mt-auto flex items-center gap-2 pt-8 text-sm font-bold text-blue-700">
-                        <span>Environmental learning</span>
-                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1">
-                            <path d="M5 12h14"></path>
-                            <path d="m13 6 6 6-6 6"></path>
-                        </svg>
-                    </div>
-                </div>
-            </article>
-
-            {{-- Geographic Integration System --}}
-            <article class="group relative">
-                <div class="absolute -inset-1 rounded-[32px] bg-gradient-to-br from-amber-400/60 to-orange-500/40 opacity-0 blur-xl transition duration-500 group-hover:opacity-100"></div>
-
-                <div class="relative flex min-h-[360px] h-full flex-col overflow-hidden rounded-[30px] border border-slate-200 bg-white p-7 shadow-sm transition duration-300 group-hover:-translate-y-2 group-hover:border-orange-300 group-hover:shadow-2xl group-hover:shadow-orange-500/20">
-                    <div class="absolute -right-10 -top-10 h-32 w-32 rounded-full bg-orange-100 opacity-60 transition duration-500 group-hover:scale-125 group-hover:opacity-100"></div>
-
-                    <div class="relative flex items-start justify-between">
-                        <div class="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-amber-400 to-orange-600 text-white shadow-lg shadow-orange-500/30 transition duration-300 group-hover:-rotate-3 group-hover:scale-110">
-                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-7 w-7">
-                                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
-                                <circle cx="12" cy="10" r="3"></circle>
-                            </svg>
-                        </div>
-
-                        <span class="text-sm font-black text-slate-300 transition duration-300 group-hover:text-orange-500">
-                            04
-                        </span>
-                    </div>
-
-                    <div class="relative mt-8">
-                        <span class="inline-flex rounded-full border border-orange-200 bg-orange-50 px-3 py-1 text-xs font-bold text-orange-700">
-                            Geo Map
-                        </span>
-
-                        <h3 class="mt-4 text-xl font-black leading-snug text-slate-900 transition duration-300 group-hover:text-orange-700">
-                            Geographic Integration System
-                        </h3>
-
-                        <p class="mt-4 text-sm leading-7 text-slate-500">
-                            Find the nearest waste processing facility based on the type of waste.
-                        </p>
-                    </div>
-
-                    <div class="relative mt-auto flex items-center gap-2 pt-8 text-sm font-bold text-orange-700">
-                        <span>Scan statistics</span>
-                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1">
-                            <path d="M5 12h14"></path>
-                            <path d="m13 6 6 6-6 6"></path>
-                        </svg>
-                    </div>
-                </div>
-            </article>
-
-        </div>
-
-        <div class="mt-10 flex flex-wrap items-center justify-center gap-3">
-            <span class="rounded-full border border-slate-200 bg-white px-4 py-2 text-xs font-semibold text-slate-500 shadow-sm">
-                Camera and image upload
-            </span>
-
-            <span class="rounded-full border border-slate-200 bg-white px-4 py-2 text-xs font-semibold text-slate-500 shadow-sm">
-                Instant prediction
-            </span>
-
-            <span class="rounded-full border border-slate-200 bg-white px-4 py-2 text-xs font-semibold text-slate-500 shadow-sm">
-                Recycling recommendations
-            </span>
-
-            <span class="rounded-full border border-slate-200 bg-white px-4 py-2 text-xs font-semibold text-slate-500 shadow-sm">
-                Economic value insights
-            </span>
-        </div>
-
-    </div>
-
-</section>
-
-<footer class="bg-slate-900 text-white py-20">
-
-<div class="max-w-7xl mx-auto px-6 text-center">
-
-<h2 class="text-4xl font-black">
-Smart Waste AI Classification
-</h2>
-
-<p class="mt-6 text-slate-400">
-        Karsa Nirmala —  Sistem Cerdas Pengelolaan Sampah | Ekonomi Sirkular
-
-</div>
-
-</footer>
-
+    </footer>
 @endsection
