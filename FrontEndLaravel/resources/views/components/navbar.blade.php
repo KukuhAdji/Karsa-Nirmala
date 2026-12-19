@@ -9,8 +9,7 @@
         ->take(2)
         ->map(fn ($part) => mb_strtoupper(mb_substr($part, 0, 1)))
         ->implode('') ?: 'KN';
-    $avatarStoragePath = $currentUser?->avatar ? storage_path('app/public/' . $currentUser->avatar) : null;
-    $hasStoredAvatar = $avatarStoragePath && file_exists($avatarStoragePath);
+    $avatarUrl = \App\Support\PublicStorage::url($currentUser?->avatar);
 @endphp
 
 <header class="kn-sticky-track sticky top-0 z-30 lg:rounded-full lg:border lg:border-[#8CFC6F]/20">
@@ -59,9 +58,9 @@
                 aria-label="Buka pengaturan akun {{ $userName }}"
                 class="inline-flex min-h-[44px] items-center gap-3 rounded-full border border-[#6F7774] bg-[#0D1513] px-2.5 py-1.5 transition hover:border-[#8CFC6F] hover:bg-[#18211F] sm:pr-4"
             >
-                @if ($hasStoredAvatar)
+                @if ($avatarUrl)
                     <img
-                        src="{{ asset('storage/' . $currentUser->avatar) }}"
+                        src="{{ $avatarUrl }}"
                         alt="Foto profil {{ $userName }}"
                         width="36"
                         height="36"

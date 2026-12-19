@@ -55,7 +55,7 @@
 
                 @if ($bankSampah->qris_image)
                     <img
-                        src="{{ asset('storage/' . $bankSampah->qris_image) }}"
+                        src="{{ \App\Support\PublicStorage::url($bankSampah->qris_image) }}"
                         alt="QRIS {{ $bankSampah->name }}"
                         width="96"
                         height="96"

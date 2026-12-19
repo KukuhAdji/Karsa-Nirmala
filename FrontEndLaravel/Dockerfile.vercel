@@ -1,0 +1,105 @@
+# Stage 1: Install PHP Composer production dependencies
+FROM composer:2 AS vendor
+WORKDIR /app
+COPY composer.json composer.lock ./
+RUN composer install \
+    --no-dev \
+    --no-interaction \
+    --prefer-dist \
+    --optimize-autoloader \
+    --no-scripts
+
+# Stage 2: Build Vite frontend assets (includes Laravel pagination views for Tailwind v4 @source)
+FROM node:22-alpine AS assets
+WORKDIR /app
+COPY package.json package-lock.json ./
+RUN npm ci
+COPY resources ./resources
+COPY public ./public
+COPY vite.config.js ./
+COPY --from=vendor /app/vendor/laravel/framework/src/Illuminate/Pagination/resources/views ./vendor/laravel/framework/src/Illuminate/Pagination/resources/views
+RUN npm run build
+
+# Stage 3: Production PHP + Apache runtime for Vercel Container Functions
+FROM php:8.4-apache
+
+# Install system dependencies and PHP extensions required by Laravel 12 + PostgreSQL
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    libpq-dev \
+    libzip-dev \
+    libpng-dev \
+    libjpeg62-turbo-dev \
+    libfreetype6-dev \
+    libwebp-dev \
+    libicu-dev \
+    libonig-dev \
+    libxml2-dev \
+    unzip \
+    && docker-php-ext-configure gd --with-freetype --with-jpeg --with-webp \
+    && docker-php-ext-install -j"$(nproc)" \
+        pdo \
+        pdo_pgsql \
+        pgsql \
+        mbstring \
+        exif \
+        pcntl \
+        bcmath \
+        gd \
+        zip \
+        intl \
+        opcache \
+    && a2enmod rewrite headers \
+    && rm -rf /var/lib/apt/lists/*
+
+# Configure PHP for production containers (log to stderr, upload limits, OPcache)
+RUN { \
+        echo 'opcache.enable=1'; \
+        echo 'opcache.memory_consumption=128'; \
+        echo 'opcache.interned_strings_buffer=16'; \
+        echo 'opcache.max_accelerated_files=10000'; \
+        echo 'opcache.validate_timestamps=0'; \
+        echo 'expose_php=Off'; \
+        echo 'upload_max_filesize=10M'; \
+        echo 'post_max_size=12M'; \
+        echo 'memory_limit=256M'; \
+        echo 'log_errors=On'; \
+        echo 'error_log=/dev/stderr'; \
+    } > /usr/local/etc/php/conf.d/laravel.ini
+
+# Configure Apache to serve Laravel's public/ directory on port 80
+ENV APACHE_DOCUMENT_ROOT=/var/www/html/public
+RUN sed -ri -e 's!/var/www/html!${APACHE_DOCUMENT_ROOT}!g' /etc/apache2/sites-available/*.conf \
+    && sed -ri -e 's!/var/www/!${APACHE_DOCUMENT_ROOT}!g' /etc/apache2/apache2.conf /etc/apache2/conf-available/*.conf \
+    && { \
+        echo '<Directory /var/www/html/public>'; \
+        echo '    AllowOverride All'; \
+        echo '    Require all granted'; \
+        echo '    Options -Indexes +FollowSymLinks'; \
+        echo '</Directory>'; \
+        echo 'ServerName localhost'; \
+        echo 'ErrorLog /dev/stderr'; \
+        echo 'CustomLog /dev/stdout combined'; \
+    } > /etc/apache2/conf-available/laravel.conf \
+    && a2enconf laravel
+
+# Silence Apache warning about default log dir permissions if needed and copy app
+WORKDIR /var/www/html
+COPY --chown=www-data:www-data . .
+COPY --from=vendor --chown=www-data:www-data /app/vendor ./vendor
+COPY --from=assets --chown=www-data:www-data /app/public/build ./public/build
+
+# Ensure required writable Laravel directories exist
+RUN mkdir -p \
+        storage/framework/cache/data \
+        storage/framework/sessions \
+        storage/framework/views \
+        storage/logs \
+        storage/app/public \
+        bootstrap/cache \
+    && chown -R www-data:www-data storage bootstrap/cache \
+    && chmod -R ug+rwX storage bootstrap/cache \
+    && php artisan package:discover --ansi \
+    && php artisan view:cache
+
+EXPOSE 80
+CMD ["apache2-foreground"]

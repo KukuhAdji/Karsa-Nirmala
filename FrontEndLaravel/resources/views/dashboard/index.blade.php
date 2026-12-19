@@ -119,10 +119,7 @@
         <div class="grid grid-cols-1 gap-5 md:grid-cols-3">
             @forelse ($recentActivities as $activity)
                 @php
-                    $storagePath = storage_path('app/public/' . ($activity->image ?? ''));
-                    $img = (!empty($activity->image) && file_exists($storagePath))
-                        ? asset('storage/' . $activity->image)
-                        : asset('images/karsa-nirmala-logo.png');
+                    $img = \App\Support\PublicStorage::url($activity->image, asset('images/karsa-nirmala-logo.png'));
                 @endphp
 
                 <a href="{{ route('scanner.history.detail', $activity) }}" class="kn-feature-card !p-4 flex flex-col">

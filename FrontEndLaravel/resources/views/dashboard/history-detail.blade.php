@@ -4,10 +4,7 @@
 
 @section('content')
     @php
-        $storagePath = storage_path('app/public/' . ($classification->image ?? ''));
-        $imageUrl = ($classification->image && file_exists($storagePath))
-            ? asset('storage/' . $classification->image)
-            : asset('images/karsa-nirmala-logo.png');
+        $imageUrl = \App\Support\PublicStorage::url($classification->image, asset('images/karsa-nirmala-logo.png'));
     @endphp
 
     <div class="mx-auto max-w-4xl space-y-6">

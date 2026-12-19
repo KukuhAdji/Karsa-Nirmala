@@ -24,11 +24,7 @@ class MarketplaceController extends Controller
                 'name' => $product->name,
                 'description' => $product->description ?? '',
                 'price' => $product->price,
-                'image' => $product->image
-                    ? (preg_match('/^https?:\/\//i', $product->image)
-                        ? $product->image
-                        : asset('storage/' . $product->image))
-                    : asset('images/karsa-nirmala-logo.png'),
+                'image' => \App\Support\PublicStorage::url($product->image, asset('images/karsa-nirmala-logo.png')),
                 'bank_sampah' => $product->bankSampah?->name ?? 'Bank Sampah',
                 'bank_sampah_id' => $product->bank_sampah_id,
                 'category' => $product->category ?? 'Lainnya',

@@ -42,9 +42,7 @@
     </p>
     @if ($product?->image)
         @php
-            $productImage = preg_match('/^https?:\/\//i', $product->image)
-                ? $product->image
-                : asset('storage/' . $product->image);
+            $productImage = \App\Support\PublicStorage::url($product->image);
         @endphp
         <img
             src="{{ $productImage }}"

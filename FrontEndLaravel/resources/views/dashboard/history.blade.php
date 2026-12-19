@@ -21,10 +21,7 @@
         <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             @foreach ($histories as $history)
                 @php
-                    $storagePath = storage_path('app/public/' . ($history->image ?? ''));
-                    $imgUrl = ($history->image && file_exists($storagePath))
-                        ? asset('storage/' . $history->image)
-                        : asset('images/karsa-nirmala-logo.png');
+                    $imgUrl = \App\Support\PublicStorage::url($history->image, asset('images/karsa-nirmala-logo.png'));
                 @endphp
 
                 <article class="kn-feature-card kn-reveal !p-5 flex flex-col">

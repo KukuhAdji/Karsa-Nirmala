@@ -86,7 +86,7 @@
                         <h2 class="font-editorial text-xl font-semibold text-[#EEF5F1]">QRIS Pembayaran</h2>
                         @if ($order->product->bankSampah->qris_image)
                             <img
-                                src="{{ asset('storage/' . $order->product->bankSampah->qris_image) }}"
+                                src="{{ \App\Support\PublicStorage::url($order->product->bankSampah->qris_image) }}"
                                 alt="QRIS {{ $order->product->bankSampah->name }}"
                                 width="256"
                                 height="256"

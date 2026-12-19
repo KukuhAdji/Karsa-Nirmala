@@ -19,7 +19,7 @@
         <section class="kn-feature-card grid gap-8 md:grid-cols-2">
             <div class="kn-media-frame min-h-80">
                 <img
-                    src="{{ $product->image ? (preg_match('/^https?:\/\//i', $product->image) ? $product->image : asset('storage/' . $product->image)) : asset('images/karsa-nirmala-logo.png') }}"
+                    src="{{ \App\Support\PublicStorage::url($product->image, asset('images/karsa-nirmala-logo.png')) }}"
                     alt="{{ $product->name }}"
                     width="640"
                     height="480"
@@ -66,7 +66,7 @@
                         </h3>
                         @if ($product->bankSampah->qris_image)
                             <img
-                                src="{{ asset('storage/' . $product->bankSampah->qris_image) }}"
+                                src="{{ \App\Support\PublicStorage::url($product->bankSampah->qris_image) }}"
                                 alt="QRIS {{ $product->bankSampah->name }}"
                                 width="280"
                                 height="280"

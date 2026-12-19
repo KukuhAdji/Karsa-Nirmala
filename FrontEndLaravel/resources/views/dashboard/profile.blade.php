@@ -11,8 +11,7 @@
         ->take(2)
         ->map(fn ($part) => mb_strtoupper(mb_substr($part, 0, 1)))
         ->implode('') ?: 'KN';
-    $avatarPath = $user?->avatar ? storage_path('app/public/' . $user->avatar) : null;
-    $hasAvatar = $avatarPath && file_exists($avatarPath);
+    $avatarUrl = \App\Support\PublicStorage::url($user?->avatar);
 @endphp
 
 <div class="mx-auto max-w-3xl space-y-6">
@@ -24,9 +23,9 @@
 
     <section class="kn-feature-card">
         <div class="flex flex-wrap items-center gap-5 border-b border-[#424947] pb-6">
-            @if ($hasAvatar)
+            @if ($avatarUrl)
                 <img
-                    src="{{ asset('storage/' . $user->avatar) }}"
+                    src="{{ $avatarUrl }}"
                     alt="Foto profil {{ $userName }}"
                     width="88"
                     height="88"

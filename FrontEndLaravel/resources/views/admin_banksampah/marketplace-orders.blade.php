@@ -59,7 +59,7 @@
                         <p class="text-[#A5ADA9]">Bukti pembayaran</p>
                         @if ($order->payment_proof)
                             <a
-                                href="{{ asset('storage/' . $order->payment_proof) }}"
+                                href="{{ \App\Support\PublicStorage::url($order->payment_proof) }}"
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 class="mt-1 inline-flex min-h-[36px] items-center font-semibold text-[#00E3FD] hover:underline"
