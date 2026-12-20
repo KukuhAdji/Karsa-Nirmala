@@ -113,10 +113,36 @@ def _patch_depthwise_conv2d_groups_support() -> None:
         pass
 
 
+def _patch_h5iostore_cross_platform_paths() -> None:
+    try:
+        from keras.src.saving import saving_lib
+
+        H5IOStore = getattr(saving_lib, "H5IOStore", None)
+        if H5IOStore is None or getattr(H5IOStore, "_kn_path_patched", False):
+            return
+
+        original_get = H5IOStore.get
+
+        def patched_get(self, path):
+            result = original_get(self, path)
+            if result or not path:
+                return result
+            alt_path = path.replace("/", "\\") if "/" in path else path.replace("\\", "/")
+            if alt_path != path and alt_path in self.h5_file and "vars" in self.h5_file[alt_path]:
+                return self.h5_file[alt_path]["vars"]
+            return result
+
+        H5IOStore.get = patched_get
+        H5IOStore._kn_path_patched = True
+    except Exception:
+        pass
+
+
 def _patch_keras_compatibility() -> None:
     _ensure_keras_engine_aliases()
     _patch_batchnorm_axis_support()
     _patch_depthwise_conv2d_groups_support()
+    _patch_h5iostore_cross_platform_paths()
 
 
 def _reconstruct_model_from_archive(archive_path: Path):
