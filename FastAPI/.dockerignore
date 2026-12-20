@@ -1,0 +1,14 @@
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+.env
+.env.*
+.DS_Store
+.vscode/
+.ipynb_checkpoints/
+models/wise_mobilenetv2_final_rebuilt.h5
+test.py
+test_model.py
+Dockerfile.vercel
+.dockerignore
