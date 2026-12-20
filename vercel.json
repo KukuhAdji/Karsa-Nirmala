@@ -1,0 +1,23 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "services": {
+    "frontend": {
+      "runtime": "container",
+      "root": "FrontEndLaravel/",
+      "entrypoint": "Dockerfile.vercel"
+    },
+    "backend": {
+      "runtime": "container",
+      "root": "FastAPI/",
+      "entrypoint": "Dockerfile.vercel"
+    }
+  },
+  "rewrites": [
+    { "source": "/predict", "destination": { "service": "backend" } },
+    { "source": "/predict/(.*)", "destination": { "service": "backend" } },
+    { "source": "/chat", "destination": { "service": "backend" } },
+    { "source": "/chat/(.*)", "destination": { "service": "backend" } },
+    { "source": "/health", "destination": { "service": "backend" } },
+    { "source": "/(.*)", "destination": { "service": "frontend" } }
+  ]
+}
